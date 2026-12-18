@@ -4,7 +4,7 @@ using System.Text;
 
 namespace ButceTakip.Core;
 
-internal class Butce
+public class Butce
 {
     private decimal _limit;
     private int _ay;
@@ -37,7 +37,7 @@ internal class Butce
         }
     }
 
-    public Butce(int kategoriId,int yil,int ay,int limit)
+    public Butce(int kategoriId,int yil,int ay,decimal limit)
     {
         KategoriId = kategoriId;
         Yil = yil;

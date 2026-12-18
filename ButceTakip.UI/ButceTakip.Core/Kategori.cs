@@ -6,8 +6,8 @@ namespace ButceTakip.Core;
 
 public enum KategoriTuru
 {
-    Gellir,
-    Gider
+    Gelir,
+    Gider,
 }
 public class Kategori
 {
