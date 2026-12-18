@@ -21,7 +21,7 @@ public class Kategori
         get => _ad;
         set
         {
-            if (string.IsNullOrEmpty(value))
+            if (string.IsNullOrWhiteSpace(value))
                 throw new ArgumentException("Kategori adı boş bırakılmaz.");
             _ad = value.Trim();
         }

@@ -11,7 +11,7 @@ public class Butce
 
     public int Id { get; set; }
     public int KategoriId { get; set; }
-    public Kategori? kategori { get; set; }
+    public Kategori? Kategori { get; set; }
     public int Yil { get; set; }
 
     public int Ay

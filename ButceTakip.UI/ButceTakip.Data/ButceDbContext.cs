@@ -10,7 +10,7 @@ public class ButceDbContext : DbContext
 {
     public DbSet<Islem> Islemler => Set<Islem>();
     public DbSet<Gelir> Gelirler => Set<Gelir>();
-    public DbSet<Gider> Giderder => Set<Gider>();
+    public DbSet<Gider> Giderler => Set<Gider>();
     public DbSet<Kategori> Kategoriler => Set<Kategori>();
     public DbSet<Hesap> Hesaplar => Set<Hesap>();
     public DbSet<Butce> Butceler => Set<Butce>();
