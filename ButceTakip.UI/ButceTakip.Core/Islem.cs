@@ -11,6 +11,10 @@ public abstract class Islem
 
     public int Id { get; set; }
     public DateTime Tarih { get; set; }
+    public int KategoriId { get; set; }
+    public Kategori? Kategori { get; set; }
+    public int HesapId { get; set; }
+    public Hesap? Hesap { get; set; }
 
     public decimal Tutar
     {
