@@ -17,7 +17,12 @@ public class Repository<T> : IRepository<T> where T : class
 
     public virtual List<T> Listele() => _db.Set<T>().ToList();
 
-    public T? Getir(int id) => _db.Set<T>().Find(id);
+    public T? Getir(int id)
+    {
+        // Henüz kaydedilmemiş değişiklikleri fark ettir, yoksa yeni kayıt okunurken kaybolabiliyor
+        _db.ChangeTracker.DetectChanges();
+        return _db.Set<T>().Find(id);
+    }
 
     public void Ekle(T kayit)
     {
