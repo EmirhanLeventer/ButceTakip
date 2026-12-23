@@ -15,8 +15,21 @@ public class ButceDbContext : DbContext
     public DbSet<Hesap> Hesaplar => Set<Hesap>();
     public DbSet<Butce> Butceler => Set<Butce>();
 
+    public ButceDbContext()
+    {
+    }
+
+    // Testler kendi geçici veritabanını buradan verir
+    public ButceDbContext(DbContextOptions<ButceDbContext> options) : base(options)
+    {
+    }
+
     protected override void OnConfiguring(DbContextOptionsBuilder options)
     {
+        // Ayar dışarıdan verildiyse gerçek veritabanına bağlanma
+        if (options.IsConfigured)
+            return;
+
         string klasor = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             "ButceTakip");

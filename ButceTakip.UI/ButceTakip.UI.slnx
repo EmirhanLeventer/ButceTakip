@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="ButceTakip.Core/ButceTakip.Core.csproj" Id="a8567f1d-67c1-4dcc-91e6-898d9eac4952" />
   <Project Path="ButceTakip.Data/ButceTakip.Data.csproj" Id="72a5dd41-25b7-4073-b301-e57fba8d12e3" />
+  <Project Path="ButceTakip.Tests/ButceTakip.Tests.csproj" />
   <Project Path="ButceTakip.UI/ButceTakip.csproj" />
 </Solution>
