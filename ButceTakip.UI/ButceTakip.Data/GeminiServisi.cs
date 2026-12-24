@@ -5,7 +5,7 @@ using ButceTakip.Core;
 
 namespace ButceTakip.Data;
 
-// Kategoriyi internetten Gemini'ye sorar, ulaşamazsa yedek servisi kullanır
+// Kategoriyi ve aylık analizi internetten Gemini'ye sorar, ulaşamazsa yedek servisi kullanır
 public class GeminiServisi : IYapayZekaServisi
 {
     private const string Adres = "https://generativelanguage.googleapis.com/v1beta/interactions";
@@ -52,6 +52,49 @@ public class GeminiServisi : IYapayZekaServisi
         }
     }
 
+    public async Task<AiAnaliz> AylikAnalizAsync(
+        AylikOzet ozet, List<KategoriHarcama> harcamalar, List<ButceDurumu> butceler)
+    {
+        SonHata = null;
+        if (_anahtar == "")
+        {
+            SonHata = "Gemini API anahtarı girilmemiş.";
+            return await _yedek.AylikAnalizAsync(ozet, harcamalar, butceler);
+        }
+
+        try
+        {
+            string cevap = await SorAsync(AnalizSorusuHazirla(ozet, harcamalar, butceler));
+            return new AiAnaliz(ozet.Yil, ozet.Ay, cevap, "Gemini");
+        }
+        catch (Exception hata) when (hata is HttpRequestException or TaskCanceledException or JsonException)
+        {
+            SonHata = HataMesaji(hata);
+            return await _yedek.AylikAnalizAsync(ozet, harcamalar, butceler);
+        }
+    }
+
+    // Sadece toplamlar gider, tek tek işlemler ve açıklamaları gönderilmez
+    private static string AnalizSorusuHazirla(
+        AylikOzet ozet, List<KategoriHarcama> harcamalar, List<ButceDurumu> butceler)
+    {
+        string harcamaListesi = string.Join(", ",
+            harcamalar.Select(h => $"{h.KategoriAdi} {ParaBicimi.Yaz(h.Toplam)}"));
+        string butceListesi = string.Join(", ",
+            butceler.Select(b => $"{b.KategoriAdi} limiti {ParaBicimi.Yaz(b.Limit)}, harcanan {ParaBicimi.Yaz(b.Harcanan)}"));
+
+        return $"""
+            Bir kişisel bütçe uygulamasında aylık harcamaları yorumluyorsun.
+            Ay: {ozet.Ay}/{ozet.Yil}
+            Toplam gelir: {ParaBicimi.Yaz(ozet.ToplamGelir)}
+            Toplam gider: {ParaBicimi.Yaz(ozet.ToplamGider)}
+            Kategoriye göre harcama: {harcamaListesi}
+            Bütçeler: {butceListesi}
+            Türkçe, en fazla 5 kısa cümle yaz: durumu özetle ve bir iki tasarruf önerisi ver.
+            Sadece bu sayıları kullan. Yatırım tavsiyesi verme. Düz metin yaz, başlık ve madde işareti kullanma.
+            """;
+    }
+
     private static string SoruHazirla(string aciklama, List<Kategori> kategoriler)
     {
         string adlar = string.Join(", ", kategoriler.Select(k => k.Ad));
@@ -82,7 +125,7 @@ public class GeminiServisi : IYapayZekaServisi
 
         Adim? sonuc = cevap?.Steps?.LastOrDefault(a => a.Type == "model_output");
         string metin = string.Concat(sonuc?.Content?.Select(i => i.Text) ?? []);
-        if (metin == "")
+        if (string.IsNullOrWhiteSpace(metin))
             throw new JsonException("Gemini cevabında metin yok.");
         return metin;
     }

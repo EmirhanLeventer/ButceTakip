@@ -132,6 +132,67 @@ public class GeminiServisiTests
         Assert.Equal(0, _sunucu.IstekSayisi);
     }
 
+    private static readonly AylikOzet Ozet = new(2026, 12, 20000m, 1200m);
+    private static readonly List<KategoriHarcama> Harcamalar = [new(3, "Market", 1200m)];
+    private static readonly List<ButceDurumu> Butceler =
+        [new(new Butce(3, 2026, 12, 1000m) { Kategori = new Kategori("Market", KategoriTuru.Gider) }, 1200m)];
+
+    [Fact]
+    public async Task AylikAnaliz_GemininYazdigiMetniDondurur()
+    {
+        _sunucu.Govde = Cevap("Market harcaman yüksek.\n");
+        GeminiServisi servis = ServisOlustur();
+
+        AiAnaliz analiz = await servis.AylikAnalizAsync(Ozet, Harcamalar, Butceler);
+
+        Assert.Equal("Market harcaman yüksek.", analiz.Metin);
+        Assert.Equal("Gemini", analiz.Kaynak);
+        Assert.Equal((2026, 12), (analiz.Yil, analiz.Ay));
+        Assert.Null(servis.SonHata);
+    }
+
+    [Fact]
+    public async Task AylikAnaliz_ToplamlariVeButceyiSorar()
+    {
+        _sunucu.Govde = Cevap("Tamam");
+
+        await ServisOlustur().AylikAnalizAsync(Ozet, Harcamalar, Butceler);
+
+        string soru = JsonDocument.Parse(_sunucu.GelenGovde).RootElement.GetProperty("input").GetString()!;
+        Assert.Contains("Toplam gelir: 20.000,00 TL", soru);
+        Assert.Contains("Market 1.200,00 TL", soru);
+        Assert.Contains("Market limiti 1.000,00 TL", soru);
+    }
+
+    [Fact]
+    public async Task AylikAnaliz_InternetYoksaYedekYazar()
+    {
+        _sunucu.Hata = new HttpRequestException("bağlantı yok");
+        GeminiServisi servis = ServisOlustur();
+
+        AiAnaliz analiz = await servis.AylikAnalizAsync(Ozet, Harcamalar, Butceler);
+
+        Assert.Equal("Yedek", analiz.Kaynak);
+        Assert.Contains("ulaşılamadı", servis.SonHata);
+    }
+
+    [Fact]
+    public async Task AylikAnaliz_GeminiBosluktanIbaretCevapVerirseYedekYazar()
+    {
+        _sunucu.Govde = Cevap(" \n");
+
+        Assert.Equal("Yedek", (await ServisOlustur().AylikAnalizAsync(Ozet, Harcamalar, Butceler)).Kaynak);
+    }
+
+    [Fact]
+    public async Task AylikAnaliz_AnahtarYoksaInterneteCikmaz()
+    {
+        AiAnaliz analiz = await ServisOlustur(anahtar: "").AylikAnalizAsync(Ozet, Harcamalar, Butceler);
+
+        Assert.Equal("Yedek", analiz.Kaynak);
+        Assert.Equal(0, _sunucu.IstekSayisi);
+    }
+
     private class SahteSunucu : HttpMessageHandler
     {
         public HttpStatusCode Kod = HttpStatusCode.OK;

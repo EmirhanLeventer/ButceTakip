@@ -2,7 +2,7 @@ using System.Globalization;
 
 namespace ButceTakip.Core;
 
-// İnternet veya API anahtarı yokken kategoriyi anahtar kelimelere bakarak önerir
+// İnternet veya API anahtarı yokken çalışır: kategoriyi anahtar kelimelerle bulur, analizi hazır cümlelerle yazar
 public class YedekKategoriServisi : IYapayZekaServisi
 {
     // Kelimeler küçük harfle ve Türkçe harf kullanmadan yazılır (bkz. KelimelereAyir)
@@ -20,6 +20,30 @@ public class YedekKategoriServisi : IYapayZekaServisi
     public Task<Kategori?> KategoriOnerAsync(string aciklama, List<Kategori> kategoriler)
     {
         return Task.FromResult(KategoriBul(aciklama, kategoriler));
+    }
+
+    public Task<AiAnaliz> AylikAnalizAsync(
+        AylikOzet ozet, List<KategoriHarcama> harcamalar, List<ButceDurumu> butceler)
+    {
+        List<string> cumleler =
+        [
+            $"Bu ay {ParaBicimi.Yaz(ozet.ToplamGelir)} gelir, {ParaBicimi.Yaz(ozet.ToplamGider)} gider var."
+        ];
+
+        if (ozet.Net < 0)
+            cumleler.Add($"Gelirinden {ParaBicimi.Yaz(-ozet.Net)} fazla harcadın.");
+        else
+            cumleler.Add($"Elinde {ParaBicimi.Yaz(ozet.Net)} kaldı.");
+
+        // Harcamalar çoktan aza sıralı gelir, ilki en yüksek olandır
+        if (harcamalar.Count > 0)
+            cumleler.Add($"En çok harcama {harcamalar[0].KategoriAdi} kategorisinde: {ParaBicimi.Yaz(harcamalar[0].Toplam)}.");
+
+        foreach (ButceDurumu butce in butceler.Where(b => b.Asildi))
+            cumleler.Add($"{butce.KategoriAdi} bütçesi {ParaBicimi.Yaz(-butce.Kalan)} aşıldı.");
+
+        string metin = string.Join(" ", cumleler);
+        return Task.FromResult(new AiAnaliz(ozet.Yil, ozet.Ay, metin, "Yedek"));
     }
 
     private static Kategori? KategoriBul(string aciklama, List<Kategori> kategoriler)

@@ -14,6 +14,7 @@ public class ButceDbContext : DbContext
     public DbSet<Kategori> Kategoriler => Set<Kategori>();
     public DbSet<Hesap> Hesaplar => Set<Hesap>();
     public DbSet<Butce> Butceler => Set<Butce>();
+    public DbSet<AiAnaliz> AiAnalizler => Set<AiAnaliz>();
 
     public ButceDbContext()
     {
