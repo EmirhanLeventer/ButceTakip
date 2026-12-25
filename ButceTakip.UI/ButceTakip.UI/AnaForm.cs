@@ -1,0 +1,121 @@
+using System.Globalization;
+using ButceTakip.Core;
+using ButceTakip.Data;
+using DevExpress.XtraBars.Ribbon;
+using DevExpress.XtraEditors;
+
+namespace ButceTakip.UI
+{
+    public partial class AnaForm : RibbonForm
+    {
+        private const int SonIslemSayisi = 8;
+
+        private static readonly CultureInfo Turkce = new("tr-TR");
+
+        private readonly ButceDbContext _db;
+        private readonly IslemRepository _islemler;
+        private readonly HesapRepository _hesaplar;
+        private readonly OzetServisi _ozet;
+        private readonly ButceServisi _butce;
+
+        // Ekranda gösterilen ay, her zaman ayın 1'i
+        private DateTime _ay;
+
+        public AnaForm(ButceDbContext db)
+        {
+            InitializeComponent();
+
+            _db = db;
+            _islemler = new IslemRepository(db);
+            _hesaplar = new HesapRepository(db);
+            _ozet = new OzetServisi(_islemler);
+            _butce = new ButceServisi(new ButceRepository(db), _ozet);
+
+            _ay = BuAy();
+        }
+
+        private static DateTime BuAy() => new(DateTime.Today.Year, DateTime.Today.Month, 1);
+
+        private void AnaForm_Load(object sender, EventArgs e) => EkraniYenile();
+
+        private void btnOncekiAy_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e) =>
+            AyDegistir(_ay.AddMonths(-1));
+
+        private void btnBuAy_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e) =>
+            AyDegistir(BuAy());
+
+        private void btnSonrakiAy_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e) =>
+            AyDegistir(_ay.AddMonths(1));
+
+        private void btnYenile_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e) =>
+            EkraniYenile();
+
+        private void AyDegistir(DateTime ay)
+        {
+            _ay = ay;
+            EkraniYenile();
+        }
+
+        private void EkraniYenile()
+        {
+            try
+            {
+                // Bellekteki eski kayıtları bırak, veritabanındaki güncel hali okunsun
+                _db.ChangeTracker.Clear();
+
+                lblAy.Text = _ay.ToString("MMMM yyyy", Turkce);
+                KartlariDoldur();
+                UyarilariDoldur();
+                SonIslemleriDoldur();
+            }
+            catch (Exception hata)
+            {
+                XtraMessageBox.Show(
+                    "Bilgiler yüklenemedi: " + hata.Message,
+                    "Bütçe Takip", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void KartlariDoldur()
+        {
+            AylikOzet ozet = _ozet.AylikOzetGetir(_ay.Year, _ay.Month);
+
+            lblGelir.Text = ParaBicimi.Yaz(ozet.ToplamGelir);
+            lblGider.Text = ParaBicimi.Yaz(ozet.ToplamGider);
+            lblNet.Text = ParaBicimi.Yaz(ozet.Net);
+            lblBakiye.Text = ParaBicimi.Yaz(_hesaplar.Listele().Sum(h => h.GuncelBakiye()));
+        }
+
+        private void UyarilariDoldur()
+        {
+            lstUyarilar.Items.Clear();
+
+            foreach (ButceDurumu durum in _butce.AsilanlariGetir(_ay.Year, _ay.Month))
+                lstUyarilar.Items.Add(
+                    $"{durum.KategoriAdi}: {ParaBicimi.Yaz(durum.Limit)} limit, {ParaBicimi.Yaz(durum.Harcanan)} harcandı");
+
+            if (lstUyarilar.Items.Count == 0)
+                lstUyarilar.Items.Add("Aşılan bütçe yok.");
+        }
+
+        private void SonIslemleriDoldur()
+        {
+            lstSonIslemler.Items.Clear();
+
+            // Liste zaten en yeniden eskiye sıralı geliyor
+            var ayinIslemleri = _islemler.Listele()
+                .Where(i => i.Tarih.Year == _ay.Year && i.Tarih.Month == _ay.Month)
+                .Take(SonIslemSayisi);
+
+            foreach (Islem islem in ayinIslemleri)
+            {
+                string isaret = islem.BakiyeEtkisi() > 0 ? "+" : "-";
+                lstSonIslemler.Items.Add(
+                    $"{islem.Tarih:dd.MM.yyyy}   {isaret}{ParaBicimi.Yaz(islem.Tutar)}   {islem.Aciklama} ({islem.Kategori?.Ad})");
+            }
+
+            if (lstSonIslemler.Items.Count == 0)
+                lstSonIslemler.Items.Add("Bu ayda işlem yok.");
+        }
+    }
+}

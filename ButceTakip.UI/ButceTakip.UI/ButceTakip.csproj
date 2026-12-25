@@ -9,6 +9,11 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="DevExpress.Images" Version="26.2.3" />
+    <PackageReference Include="DevExpress.Win" Version="26.2.3" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\ButceTakip.Core\ButceTakip.Core.csproj" />
     <ProjectReference Include="..\ButceTakip.Data\ButceTakip.Data.csproj" />
   </ItemGroup>

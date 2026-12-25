@@ -1,3 +1,7 @@
+﻿using ButceTakip.Data;
+using DevExpress.LookAndFeel;
+using DevExpress.XtraEditors;
+
 namespace ButceTakip.UI
 {
     internal static class Program
@@ -11,13 +15,20 @@ namespace ButceTakip.UI
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
+            UserLookAndFeel.Default.SetSkinStyle(SkinStyle.WXI);
 
-            using (var db = new ButceTakip.Data.ButceDbContext())
+            try
             {
+                using var db = new ButceDbContext();
                 db.Database.EnsureCreated();
+                Application.Run(new AnaForm(db));
             }
-
-            Application.Run(new Form1());
+            catch (Exception hata)
+            {
+                XtraMessageBox.Show(
+                    "Program açılamadı: " + hata.Message,
+                    "Bütçe Takip", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
     }
 }
