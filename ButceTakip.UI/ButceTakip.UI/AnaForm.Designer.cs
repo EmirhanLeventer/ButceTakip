@@ -34,6 +34,8 @@
             this.btnSonrakiAy = new DevExpress.XtraBars.BarButtonItem();
             this.btnYenile = new DevExpress.XtraBars.BarButtonItem();
             this.btnIslemler = new DevExpress.XtraBars.BarButtonItem();
+            this.btnKategoriler = new DevExpress.XtraBars.BarButtonItem();
+            this.btnHesaplar = new DevExpress.XtraBars.BarButtonItem();
             this.sayfaAna = new DevExpress.XtraBars.Ribbon.RibbonPage();
             this.grupAy = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
             this.grupKayitlar = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
@@ -81,9 +83,11 @@
                 this.btnBuAy,
                 this.btnSonrakiAy,
                 this.btnYenile,
-                this.btnIslemler});
+                this.btnIslemler,
+                this.btnKategoriler,
+                this.btnHesaplar});
             this.ribbon.Location = new System.Drawing.Point(0, 0);
-            this.ribbon.MaxItemId = 6;
+            this.ribbon.MaxItemId = 8;
             this.ribbon.Name = "ribbon";
             this.ribbon.Pages.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPage[] { this.sayfaAna });
             this.ribbon.ShowApplicationButton = DevExpress.Utils.DefaultBoolean.False;
@@ -136,6 +140,24 @@
             this.btnIslemler.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
             this.btnIslemler.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.btnIslemler_ItemClick);
             // 
+            // btnKategoriler
+            // 
+            this.btnKategoriler.Caption = "Kategoriler";
+            this.btnKategoriler.Id = 6;
+            this.btnKategoriler.ImageOptions.ImageUri.Uri = "SvgImages/Business Objects/BO_Category.svg";
+            this.btnKategoriler.Name = "btnKategoriler";
+            this.btnKategoriler.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
+            this.btnKategoriler.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.btnKategoriler_ItemClick);
+            // 
+            // btnHesaplar
+            // 
+            this.btnHesaplar.Caption = "Hesaplar";
+            this.btnHesaplar.Id = 7;
+            this.btnHesaplar.ImageOptions.ImageUri.Uri = "SvgImages/Icon Builder/Shopping_Wallet.svg";
+            this.btnHesaplar.Name = "btnHesaplar";
+            this.btnHesaplar.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
+            this.btnHesaplar.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.btnHesaplar_ItemClick);
+            // 
             // sayfaAna
             // 
             this.sayfaAna.Groups.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPageGroup[] { this.grupAy, this.grupKayitlar, this.grupEkran });
@@ -153,6 +175,8 @@
             // grupKayitlar
             // 
             this.grupKayitlar.ItemLinks.Add(this.btnIslemler);
+            this.grupKayitlar.ItemLinks.Add(this.btnKategoriler);
+            this.grupKayitlar.ItemLinks.Add(this.btnHesaplar);
             this.grupKayitlar.Name = "grupKayitlar";
             this.grupKayitlar.Text = "Kayıtlar";
             // 
@@ -368,6 +392,8 @@
         private DevExpress.XtraBars.BarButtonItem btnSonrakiAy;
         private DevExpress.XtraBars.BarButtonItem btnYenile;
         private DevExpress.XtraBars.BarButtonItem btnIslemler;
+        private DevExpress.XtraBars.BarButtonItem btnKategoriler;
+        private DevExpress.XtraBars.BarButtonItem btnHesaplar;
         private DevExpress.XtraBars.Ribbon.RibbonPage sayfaAna;
         private DevExpress.XtraBars.Ribbon.RibbonPageGroup grupAy;
         private DevExpress.XtraBars.Ribbon.RibbonPageGroup grupKayitlar;

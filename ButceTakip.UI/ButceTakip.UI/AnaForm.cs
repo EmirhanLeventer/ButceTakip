@@ -50,12 +50,21 @@ namespace ButceTakip.UI
         private void btnYenile_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e) =>
             EkraniYenile();
 
-        private void btnIslemler_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
-        {
-            using var form = new IslemlerForm(_db);
-            form.ShowDialog(this);
+        private void btnIslemler_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e) =>
+            EkranAc(new IslemlerForm(_db));
 
-            // İşlem eklenmiş veya silinmiş olabilir, toplamlar yeniden hesaplansın
+        private void btnKategoriler_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e) =>
+            EkranAc(new KategorilerForm(_db));
+
+        private void btnHesaplar_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e) =>
+            EkranAc(new HesaplarForm(_db));
+
+        private void EkranAc(XtraForm form)
+        {
+            using (form)
+                form.ShowDialog(this);
+
+            // Kayıtlar değişmiş olabilir, toplamlar yeniden hesaplansın
             EkraniYenile();
         }
 
