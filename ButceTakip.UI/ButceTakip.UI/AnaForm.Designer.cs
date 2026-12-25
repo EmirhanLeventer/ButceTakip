@@ -33,8 +33,10 @@
             this.btnBuAy = new DevExpress.XtraBars.BarButtonItem();
             this.btnSonrakiAy = new DevExpress.XtraBars.BarButtonItem();
             this.btnYenile = new DevExpress.XtraBars.BarButtonItem();
+            this.btnIslemler = new DevExpress.XtraBars.BarButtonItem();
             this.sayfaAna = new DevExpress.XtraBars.Ribbon.RibbonPage();
             this.grupAy = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
+            this.grupKayitlar = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
             this.grupEkran = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
             this.lblAy = new DevExpress.XtraEditors.LabelControl();
             this.tabloKartlar = new System.Windows.Forms.TableLayoutPanel();
@@ -78,9 +80,10 @@
                 this.btnOncekiAy,
                 this.btnBuAy,
                 this.btnSonrakiAy,
-                this.btnYenile});
+                this.btnYenile,
+                this.btnIslemler});
             this.ribbon.Location = new System.Drawing.Point(0, 0);
-            this.ribbon.MaxItemId = 5;
+            this.ribbon.MaxItemId = 6;
             this.ribbon.Name = "ribbon";
             this.ribbon.Pages.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPage[] { this.sayfaAna });
             this.ribbon.ShowApplicationButton = DevExpress.Utils.DefaultBoolean.False;
@@ -124,9 +127,18 @@
             this.btnYenile.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
             this.btnYenile.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.btnYenile_ItemClick);
             // 
+            // btnIslemler
+            // 
+            this.btnIslemler.Caption = "İşlemler";
+            this.btnIslemler.Id = 5;
+            this.btnIslemler.ImageOptions.ImageUri.Uri = "SvgImages/Icon Builder/Business_Money.svg";
+            this.btnIslemler.Name = "btnIslemler";
+            this.btnIslemler.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
+            this.btnIslemler.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.btnIslemler_ItemClick);
+            // 
             // sayfaAna
             // 
-            this.sayfaAna.Groups.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPageGroup[] { this.grupAy, this.grupEkran });
+            this.sayfaAna.Groups.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPageGroup[] { this.grupAy, this.grupKayitlar, this.grupEkran });
             this.sayfaAna.Name = "sayfaAna";
             this.sayfaAna.Text = "Ana Sayfa";
             // 
@@ -137,6 +149,12 @@
             this.grupAy.ItemLinks.Add(this.btnSonrakiAy);
             this.grupAy.Name = "grupAy";
             this.grupAy.Text = "Ay seçimi";
+            // 
+            // grupKayitlar
+            // 
+            this.grupKayitlar.ItemLinks.Add(this.btnIslemler);
+            this.grupKayitlar.Name = "grupKayitlar";
+            this.grupKayitlar.Text = "Kayıtlar";
             // 
             // grupEkran
             // 
@@ -349,8 +367,10 @@
         private DevExpress.XtraBars.BarButtonItem btnBuAy;
         private DevExpress.XtraBars.BarButtonItem btnSonrakiAy;
         private DevExpress.XtraBars.BarButtonItem btnYenile;
+        private DevExpress.XtraBars.BarButtonItem btnIslemler;
         private DevExpress.XtraBars.Ribbon.RibbonPage sayfaAna;
         private DevExpress.XtraBars.Ribbon.RibbonPageGroup grupAy;
+        private DevExpress.XtraBars.Ribbon.RibbonPageGroup grupKayitlar;
         private DevExpress.XtraBars.Ribbon.RibbonPageGroup grupEkran;
         private DevExpress.XtraEditors.LabelControl lblAy;
         private System.Windows.Forms.TableLayoutPanel tabloKartlar;

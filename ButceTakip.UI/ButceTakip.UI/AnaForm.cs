@@ -50,6 +50,15 @@ namespace ButceTakip.UI
         private void btnYenile_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e) =>
             EkraniYenile();
 
+        private void btnIslemler_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            using var form = new IslemlerForm(_db);
+            form.ShowDialog(this);
+
+            // İşlem eklenmiş veya silinmiş olabilir, toplamlar yeniden hesaplansın
+            EkraniYenile();
+        }
+
         private void AyDegistir(DateTime ay)
         {
             _ay = ay;

@@ -1,6 +1,8 @@
-﻿using ButceTakip.Data;
+﻿using System.Globalization;
+using ButceTakip.Data;
 using DevExpress.LookAndFeel;
 using DevExpress.XtraEditors;
+using DevExpress.XtraEditors.Controls;
 
 namespace ButceTakip.UI
 {
@@ -15,6 +17,9 @@ namespace ButceTakip.UI
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
+            // Tarih ve para her bilgisayarda Türkçe biçimde yazılsın
+            CultureInfo.CurrentCulture = new CultureInfo("tr-TR");
+            Localizer.Active = new TurkceYazilar();
             UserLookAndFeel.Default.SetSkinStyle(SkinStyle.WXI);
 
             try
