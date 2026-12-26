@@ -62,6 +62,9 @@ namespace ButceTakip.UI
         private void btnButceler_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e) =>
             EkranAc(new ButcelerForm(_db, _ay));
 
+        private void btnOzet_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e) =>
+            EkranAc(new OzetForm(_db, _ay));
+
         private void EkranAc(XtraForm form)
         {
             using (form)

@@ -87,4 +87,30 @@ public class OzetServisiTests : IDisposable
         Assert.Equal("Ulaşım", sonuc[1].KategoriAdi);
         Assert.Equal(150m, sonuc[1].Toplam);
     }
+
+    [Fact]
+    public void SonAylariGetir_EskidenYeniyeSiralarVeYilDegisiminiBilir()
+    {
+        GelirEkle(1000m, new DateTime(2025, 12, 5));
+        GiderEkle(300m, Market, new DateTime(2026, 1, 10));
+        GiderEkle(50m, Market, new DateTime(2025, 10, 31));
+
+        List<AylikOzet> sonuc = _servis.SonAylariGetir(2026, 1, 3);
+
+        Assert.Equal(new[] { (2025, 11), (2025, 12), (2026, 1) }, sonuc.Select(o => (o.Yil, o.Ay)));
+        Assert.Equal(1000m, sonuc[1].ToplamGelir);
+        Assert.Equal(300m, sonuc[2].ToplamGider);
+    }
+
+    [Fact]
+    public void SonAylariGetir_IslemsizAyiSifirlaGosterir()
+    {
+        GiderEkle(100m, Market, new DateTime(2026, 12, 1));
+
+        List<AylikOzet> sonuc = _servis.SonAylariGetir(2026, 12, 6);
+
+        Assert.Equal(6, sonuc.Count);
+        Assert.Equal(0m, sonuc[0].ToplamGider);
+        Assert.Equal(100m, sonuc[5].ToplamGider);
+    }
 }

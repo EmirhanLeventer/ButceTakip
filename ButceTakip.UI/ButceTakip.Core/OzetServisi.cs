@@ -19,6 +19,21 @@ public class OzetServisi
         return new AylikOzet(yil, ay, gelir, gider);
     }
 
+    // Verilen ayla biten son ayların özetleri, eskiden yeniye sıralı
+    public List<AylikOzet> SonAylariGetir(int yil, int ay, int aySayisi)
+    {
+        var sonuc = new List<AylikOzet>();
+
+        for (int geri = aySayisi - 1; geri >= 0; geri--)
+        {
+            // Ocak'tan geri gidince yıl da kendiliğinden azalır
+            DateTime tarih = new DateTime(yil, ay, 1).AddMonths(-geri);
+            sonuc.Add(AylikOzetGetir(tarih.Year, tarih.Month));
+        }
+
+        return sonuc;
+    }
+
     // Giderleri kategoriye göre toplar, en çok harcanan en üstte
     public List<KategoriHarcama> KategoriyeGoreHarcama(int yil, int ay) =>
         AyinIslemleri(yil, ay)
