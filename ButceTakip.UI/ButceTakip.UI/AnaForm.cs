@@ -59,6 +59,9 @@ namespace ButceTakip.UI
         private void btnHesaplar_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e) =>
             EkranAc(new HesaplarForm(_db));
 
+        private void btnButceler_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e) =>
+            EkranAc(new ButcelerForm(_db, _ay));
+
         private void EkranAc(XtraForm form)
         {
             using (form)

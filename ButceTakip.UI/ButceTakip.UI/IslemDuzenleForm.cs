@@ -12,6 +12,7 @@ namespace ButceTakip.UI
         private readonly Repository<Kategori> _kategoriler;
         private readonly Repository<Hesap> _hesaplar;
         private readonly IslemServisi _servis;
+        private readonly ButceServisi _butce;
 
         // Düzenlenen işlemin numarası, yeni kayıtta null
         private readonly int? _islemId;
@@ -26,6 +27,7 @@ namespace ButceTakip.UI
             _kategoriler = new Repository<Kategori>(db);
             _hesaplar = new Repository<Hesap>(db);
             _servis = new IslemServisi(_islemler, _kategoriler, _hesaplar);
+            _butce = new ButceServisi(new ButceRepository(db), new OzetServisi(_islemler));
         }
 
         private bool GelirSecili => (KategoriTuru)rdoTur.EditValue == KategoriTuru.Gelir;
@@ -111,6 +113,36 @@ namespace ButceTakip.UI
             {
                 _db.ChangeTracker.Clear();
                 HataGoster("İşlem kaydedilemedi: " + hata.Message);
+            }
+
+            // Buraya gelindiğinde kayıt bitti, sadece giderler bütçeyi etkiler
+            if (DialogResult == DialogResult.OK && !GelirSecili)
+                ButceyiKontrolEt();
+        }
+
+        // Kaydedilen giderin kategorisinde limit aşıldıysa kullanıcıyı uyarır
+        private void ButceyiKontrolEt()
+        {
+            try
+            {
+                int kategoriId = (int)cmbKategori.EditValue;
+                DateTime tarih = dtTarih.DateTime;
+
+                ButceDurumu? asilan = _butce.AsilanlariGetir(tarih.Year, tarih.Month)
+                    .FirstOrDefault(d => d.KategoriId == kategoriId);
+                if (asilan == null)
+                    return;
+
+                XtraMessageBox.Show(
+                    $"İşlem kaydedildi, ama \"{asilan.KategoriAdi}\" bütçesi aşıldı.\n\n" +
+                    $"Limit: {ParaBicimi.Yaz(asilan.Limit)}\n" +
+                    $"Harcanan: {ParaBicimi.Yaz(asilan.Harcanan)}\n" +
+                    $"Aşan tutar: {ParaBicimi.Yaz(-asilan.Kalan)}",
+                    "Bütçe Aşıldı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            catch (Exception hata)
+            {
+                HataGoster("İşlem kaydedildi, ama bütçe kontrol edilemedi: " + hata.Message);
             }
         }
 

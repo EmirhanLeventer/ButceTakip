@@ -39,6 +39,8 @@ public class ButceServisiTests : IDisposable
 
         Assert.True(durum.Asildi);
         Assert.Equal("Market", durum.KategoriAdi);
+        Assert.Equal(Market, durum.KategoriId);
+        Assert.Equal(_butceler.Listele()[0].Id, durum.ButceId);
         Assert.Equal(1200m, durum.Harcanan);
         Assert.Equal(-200m, durum.Kalan);
         Assert.Equal(120m, durum.KullanimYuzdesi);

@@ -36,6 +36,7 @@
             this.btnIslemler = new DevExpress.XtraBars.BarButtonItem();
             this.btnKategoriler = new DevExpress.XtraBars.BarButtonItem();
             this.btnHesaplar = new DevExpress.XtraBars.BarButtonItem();
+            this.btnButceler = new DevExpress.XtraBars.BarButtonItem();
             this.sayfaAna = new DevExpress.XtraBars.Ribbon.RibbonPage();
             this.grupAy = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
             this.grupKayitlar = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
@@ -85,9 +86,10 @@
                 this.btnYenile,
                 this.btnIslemler,
                 this.btnKategoriler,
-                this.btnHesaplar});
+                this.btnHesaplar,
+                this.btnButceler});
             this.ribbon.Location = new System.Drawing.Point(0, 0);
-            this.ribbon.MaxItemId = 8;
+            this.ribbon.MaxItemId = 9;
             this.ribbon.Name = "ribbon";
             this.ribbon.Pages.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPage[] { this.sayfaAna });
             this.ribbon.ShowApplicationButton = DevExpress.Utils.DefaultBoolean.False;
@@ -158,6 +160,15 @@
             this.btnHesaplar.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
             this.btnHesaplar.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.btnHesaplar_ItemClick);
             // 
+            // btnButceler
+            // 
+            this.btnButceler.Caption = "Bütçeler";
+            this.btnButceler.Id = 8;
+            this.btnButceler.ImageOptions.ImageUri.Uri = "SvgImages/Icon Builder/Business_Target.svg";
+            this.btnButceler.Name = "btnButceler";
+            this.btnButceler.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
+            this.btnButceler.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.btnButceler_ItemClick);
+            // 
             // sayfaAna
             // 
             this.sayfaAna.Groups.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPageGroup[] { this.grupAy, this.grupKayitlar, this.grupEkran });
@@ -177,6 +188,7 @@
             this.grupKayitlar.ItemLinks.Add(this.btnIslemler);
             this.grupKayitlar.ItemLinks.Add(this.btnKategoriler);
             this.grupKayitlar.ItemLinks.Add(this.btnHesaplar);
+            this.grupKayitlar.ItemLinks.Add(this.btnButceler);
             this.grupKayitlar.Name = "grupKayitlar";
             this.grupKayitlar.Text = "Kayıtlar";
             // 
@@ -394,6 +406,7 @@
         private DevExpress.XtraBars.BarButtonItem btnIslemler;
         private DevExpress.XtraBars.BarButtonItem btnKategoriler;
         private DevExpress.XtraBars.BarButtonItem btnHesaplar;
+        private DevExpress.XtraBars.BarButtonItem btnButceler;
         private DevExpress.XtraBars.Ribbon.RibbonPage sayfaAna;
         private DevExpress.XtraBars.Ribbon.RibbonPageGroup grupAy;
         private DevExpress.XtraBars.Ribbon.RibbonPageGroup grupKayitlar;
