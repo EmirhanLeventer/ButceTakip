@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Net.Http;
 using ButceTakip.Core;
 using ButceTakip.Data;
 using DevExpress.XtraBars.Ribbon;
@@ -12,7 +13,11 @@ namespace ButceTakip.UI
 
         private static readonly CultureInfo Turkce = new("tr-TR");
 
+        // Bütün istekler aynı HttpClient ile gönderilir
+        private static readonly HttpClient Istemci = new();
+
         private readonly ButceDbContext _db;
+        private readonly AnahtarDeposu _anahtarDeposu;
         private readonly IslemRepository _islemler;
         private readonly HesapRepository _hesaplar;
         private readonly OzetServisi _ozet;
@@ -21,11 +26,12 @@ namespace ButceTakip.UI
         // Ekranda gösterilen ay, her zaman ayın 1'i
         private DateTime _ay;
 
-        public AnaForm(ButceDbContext db)
+        public AnaForm(ButceDbContext db, AnahtarDeposu anahtarDeposu)
         {
             InitializeComponent();
 
             _db = db;
+            _anahtarDeposu = anahtarDeposu;
             _islemler = new IslemRepository(db);
             _hesaplar = new HesapRepository(db);
             _ozet = new OzetServisi(_islemler);
@@ -51,7 +57,7 @@ namespace ButceTakip.UI
             EkraniYenile();
 
         private void btnIslemler_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e) =>
-            EkranAc(new IslemlerForm(_db));
+            EkranAc(new IslemlerForm(_db, YapayZekaOlustur()));
 
         private void btnKategoriler_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e) =>
             EkranAc(new KategorilerForm(_db));
@@ -64,6 +70,16 @@ namespace ButceTakip.UI
 
         private void btnOzet_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e) =>
             EkranAc(new OzetForm(_db, _ay));
+
+        private void btnAnaliz_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e) =>
+            EkranAc(new AnalizForm(_db, _ay, YapayZekaOlustur()));
+
+        private void btnAyarlar_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e) =>
+            EkranAc(new AyarlarForm(_anahtarDeposu));
+
+        // Her açılışta anahtar yeniden okunur, ayarlarda değişince program kapatılmadan geçerli olur
+        private GeminiServisi YapayZekaOlustur() =>
+            new(Istemci, _anahtarDeposu.Oku(), new YedekKategoriServisi());
 
         private void EkranAc(XtraForm form)
         {

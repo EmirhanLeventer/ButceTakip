@@ -13,16 +13,22 @@ namespace ButceTakip.UI
         private readonly Repository<Hesap> _hesaplar;
         private readonly IslemServisi _servis;
         private readonly ButceServisi _butce;
+        private readonly IYapayZekaServisi _yapayZeka;
 
         // Düzenlenen işlemin numarası, yeni kayıtta null
         private readonly int? _islemId;
 
-        public IslemDuzenleForm(ButceDbContext db, int? islemId)
+        // Kategori önerisi için en son sorulan açıklama ve gelen öneri
+        private string _sorulanAciklama = "";
+        private int? _onerilenId;
+
+        public IslemDuzenleForm(ButceDbContext db, int? islemId, IYapayZekaServisi yapayZeka)
         {
             InitializeComponent();
 
             _db = db;
             _islemId = islemId;
+            _yapayZeka = yapayZeka;
             _islemler = new IslemRepository(db);
             _kategoriler = new Repository<Kategori>(db);
             _hesaplar = new Repository<Hesap>(db);
@@ -81,12 +87,61 @@ namespace ButceTakip.UI
         private Islem IslemiGetir(int id) =>
             _islemler.Getir(id) ?? throw new InvalidOperationException("Düzenlenecek işlem bulunamadı.");
 
-        private void rdoTur_EditValueChanged(object sender, EventArgs e)
+        private async void rdoTur_EditValueChanged(object sender, EventArgs e)
         {
             // Form açılırken veritabanı henüz verilmemiş olur
-            if (_db != null)
-                KategorileriDoldur();
+            if (_db == null)
+                return;
+
+            KategorileriDoldur();
+            await KategoriOner();
         }
+
+        // Açıklama yazılıp başka kutuya geçilince kategori önerilir
+        private async void txtAciklama_Leave(object sender, EventArgs e) => await KategoriOner();
+
+        private async Task KategoriOner()
+        {
+            string aciklama = txtAciklama.Text.Trim();
+
+            // Kullanıcının kendi seçtiği kategoriye dokunulmaz, aynı açıklama iki kez sorulmaz
+            if (aciklama == "" || aciklama == _sorulanAciklama || !SecimOneridenMi())
+                return;
+
+            _sorulanAciklama = aciklama;
+            lblOneri.Text = "Kategori aranıyor...";
+            var kategoriler = (List<Kategori>)cmbKategori.Properties.DataSource;
+
+            Kategori? oneri = null;
+            try
+            {
+                oneri = await _yapayZeka.KategoriOnerAsync(aciklama, kategoriler);
+            }
+            catch (Exception)
+            {
+                // Öneri gelmese de kullanıcı kategoriyi kendisi seçebilir
+            }
+
+            // Cevap beklenirken form kapanmış, açıklama veya tür değişmiş olabilir
+            if (IsDisposed || aciklama != _sorulanAciklama || kategoriler != cmbKategori.Properties.DataSource)
+                return;
+
+            // Kullanıcı bu arada kendisi seçtiyse onun seçimi kalır
+            if (!SecimOneridenMi())
+            {
+                lblOneri.Text = "";
+                return;
+            }
+
+            _onerilenId = oneri?.Id;
+            cmbKategori.EditValue = _onerilenId;
+            lblOneri.Text = oneri == null
+                ? "Öneri bulunamadı, kategoriyi seçin."
+                : "Önerilen kategori, isterseniz değiştirin.";
+        }
+
+        // Kategori boşsa ya da son öneri duruyorsa true
+        private bool SecimOneridenMi() => cmbKategori.EditValue as int? == _onerilenId;
 
         // Gelir seçiliyse gelir, gider seçiliyse gider kategorilerini listeler
         private void KategorileriDoldur()
@@ -94,6 +149,11 @@ namespace ButceTakip.UI
             KategoriTuru tur = GelirSecili ? KategoriTuru.Gelir : KategoriTuru.Gider;
             cmbKategori.Properties.DataSource = _kategoriler.Listele().Where(k => k.Tur == tur).ToList();
             cmbKategori.EditValue = null;
+
+            // Liste değişti, eski öneri geçersiz
+            _onerilenId = null;
+            _sorulanAciklama = "";
+            lblOneri.Text = "";
         }
 
         private void btnKaydet_Click(object sender, EventArgs e)

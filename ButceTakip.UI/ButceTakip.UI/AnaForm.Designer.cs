@@ -38,6 +38,8 @@
             this.btnHesaplar = new DevExpress.XtraBars.BarButtonItem();
             this.btnButceler = new DevExpress.XtraBars.BarButtonItem();
             this.btnOzet = new DevExpress.XtraBars.BarButtonItem();
+            this.btnAnaliz = new DevExpress.XtraBars.BarButtonItem();
+            this.btnAyarlar = new DevExpress.XtraBars.BarButtonItem();
             this.sayfaAna = new DevExpress.XtraBars.Ribbon.RibbonPage();
             this.grupAy = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
             this.grupKayitlar = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
@@ -90,9 +92,11 @@
                 this.btnKategoriler,
                 this.btnHesaplar,
                 this.btnButceler,
-                this.btnOzet});
+                this.btnOzet,
+                this.btnAnaliz,
+                this.btnAyarlar});
             this.ribbon.Location = new System.Drawing.Point(0, 0);
-            this.ribbon.MaxItemId = 10;
+            this.ribbon.MaxItemId = 12;
             this.ribbon.Name = "ribbon";
             this.ribbon.Pages.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPage[] { this.sayfaAna });
             this.ribbon.ShowApplicationButton = DevExpress.Utils.DefaultBoolean.False;
@@ -181,6 +185,24 @@
             this.btnOzet.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
             this.btnOzet.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.btnOzet_ItemClick);
             // 
+            // btnAnaliz
+            // 
+            this.btnAnaliz.Caption = "Analiz";
+            this.btnAnaliz.Id = 10;
+            this.btnAnaliz.ImageOptions.ImageUri.Uri = "SvgImages/Icon Builder/Business_Idea.svg";
+            this.btnAnaliz.Name = "btnAnaliz";
+            this.btnAnaliz.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
+            this.btnAnaliz.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.btnAnaliz_ItemClick);
+            // 
+            // btnAyarlar
+            // 
+            this.btnAyarlar.Caption = "Ayarlar";
+            this.btnAyarlar.Id = 11;
+            this.btnAyarlar.ImageOptions.ImageUri.Uri = "SvgImages/Icon Builder/Actions_Settings.svg";
+            this.btnAyarlar.Name = "btnAyarlar";
+            this.btnAyarlar.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
+            this.btnAyarlar.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.btnAyarlar_ItemClick);
+            // 
             // sayfaAna
             // 
             this.sayfaAna.Groups.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPageGroup[] { this.grupAy, this.grupKayitlar, this.grupRaporlar, this.grupEkran });
@@ -207,14 +229,16 @@
             // grupRaporlar
             // 
             this.grupRaporlar.ItemLinks.Add(this.btnOzet);
+            this.grupRaporlar.ItemLinks.Add(this.btnAnaliz);
             this.grupRaporlar.Name = "grupRaporlar";
             this.grupRaporlar.Text = "Raporlar";
             // 
             // grupEkran
             // 
             this.grupEkran.ItemLinks.Add(this.btnYenile);
+            this.grupEkran.ItemLinks.Add(this.btnAyarlar);
             this.grupEkran.Name = "grupEkran";
-            this.grupEkran.Text = "Ekran";
+            this.grupEkran.Text = "Program";
             // 
             // lblAy
             // 
@@ -426,6 +450,8 @@
         private DevExpress.XtraBars.BarButtonItem btnHesaplar;
         private DevExpress.XtraBars.BarButtonItem btnButceler;
         private DevExpress.XtraBars.BarButtonItem btnOzet;
+        private DevExpress.XtraBars.BarButtonItem btnAnaliz;
+        private DevExpress.XtraBars.BarButtonItem btnAyarlar;
         private DevExpress.XtraBars.Ribbon.RibbonPage sayfaAna;
         private DevExpress.XtraBars.Ribbon.RibbonPageGroup grupAy;
         private DevExpress.XtraBars.Ribbon.RibbonPageGroup grupKayitlar;

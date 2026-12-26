@@ -1,3 +1,4 @@
+using ButceTakip.Core;
 using ButceTakip.Data;
 using DevExpress.XtraEditors;
 using DevExpress.XtraGrid.Views.Grid;
@@ -9,13 +10,15 @@ namespace ButceTakip.UI
     {
         private readonly ButceDbContext _db;
         private readonly IslemRepository _islemler;
+        private readonly IYapayZekaServisi _yapayZeka;
 
-        public IslemlerForm(ButceDbContext db)
+        public IslemlerForm(ButceDbContext db, IYapayZekaServisi yapayZeka)
         {
             InitializeComponent();
 
             _db = db;
             _islemler = new IslemRepository(db);
+            _yapayZeka = yapayZeka;
         }
 
         private void IslemlerForm_Load(object sender, EventArgs e) => ListeyiYenile();
@@ -72,7 +75,7 @@ namespace ButceTakip.UI
 
         private void DuzenlemeAc(int? islemId)
         {
-            using var form = new IslemDuzenleForm(_db, islemId);
+            using var form = new IslemDuzenleForm(_db, islemId, _yapayZeka);
             if (form.ShowDialog(this) == DialogResult.OK)
                 ListeyiYenile();
         }

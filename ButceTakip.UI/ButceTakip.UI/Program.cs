@@ -26,7 +26,7 @@ namespace ButceTakip.UI
             {
                 using var db = new ButceDbContext();
                 db.Database.EnsureCreated();
-                Application.Run(new AnaForm(db));
+                Application.Run(new AnaForm(db, new AnahtarDeposu()));
             }
             catch (Exception hata)
             {

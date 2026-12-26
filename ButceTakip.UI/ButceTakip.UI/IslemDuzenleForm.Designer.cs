@@ -34,6 +34,7 @@
             this.lblKategori = new DevExpress.XtraEditors.LabelControl();
             this.lblHesap = new DevExpress.XtraEditors.LabelControl();
             this.lblTutar = new DevExpress.XtraEditors.LabelControl();
+            this.lblOneri = new DevExpress.XtraEditors.LabelControl();
             this.rdoTur = new DevExpress.XtraEditors.RadioGroup();
             this.dtTarih = new DevExpress.XtraEditors.DateEdit();
             this.txtAciklama = new DevExpress.XtraEditors.TextEdit();
@@ -77,15 +78,20 @@
             // 
             // lblHesap
             // 
-            this.lblHesap.Location = new System.Drawing.Point(20, 186);
+            this.lblHesap.Location = new System.Drawing.Point(20, 206);
             this.lblHesap.Name = "lblHesap";
             this.lblHesap.Text = "Hesap";
             // 
             // lblTutar
             // 
-            this.lblTutar.Location = new System.Drawing.Point(20, 226);
+            this.lblTutar.Location = new System.Drawing.Point(20, 246);
             this.lblTutar.Name = "lblTutar";
             this.lblTutar.Text = "Tutar (TL)";
+            // 
+            // lblOneri
+            // 
+            this.lblOneri.Location = new System.Drawing.Point(112, 172);
+            this.lblOneri.Name = "lblOneri";
             // 
             // rdoTur
             // 
@@ -120,6 +126,7 @@
             this.txtAciklama.Properties.MaxLength = 200;
             this.txtAciklama.Size = new System.Drawing.Size(260, 28);
             this.txtAciklama.TabIndex = 2;
+            this.txtAciklama.Leave += new System.EventHandler(this.txtAciklama_Leave);
             // 
             // cmbKategori
             // 
@@ -139,7 +146,7 @@
             // 
             // cmbHesap
             // 
-            this.cmbHesap.Location = new System.Drawing.Point(110, 180);
+            this.cmbHesap.Location = new System.Drawing.Point(110, 200);
             this.cmbHesap.Name = "cmbHesap";
             this.cmbHesap.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
                 new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
@@ -156,7 +163,7 @@
             // spnTutar
             // 
             this.spnTutar.EditValue = new decimal(new int[] { 0, 0, 0, 0 });
-            this.spnTutar.Location = new System.Drawing.Point(110, 220);
+            this.spnTutar.Location = new System.Drawing.Point(110, 240);
             this.spnTutar.Name = "spnTutar";
             this.spnTutar.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
                 new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
@@ -171,7 +178,7 @@
             // 
             // btnKaydet
             // 
-            this.btnKaydet.Location = new System.Drawing.Point(154, 270);
+            this.btnKaydet.Location = new System.Drawing.Point(154, 290);
             this.btnKaydet.Name = "btnKaydet";
             this.btnKaydet.Size = new System.Drawing.Size(105, 34);
             this.btnKaydet.TabIndex = 6;
@@ -181,7 +188,7 @@
             // btnIptal
             // 
             this.btnIptal.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.btnIptal.Location = new System.Drawing.Point(265, 270);
+            this.btnIptal.Location = new System.Drawing.Point(265, 290);
             this.btnIptal.Name = "btnIptal";
             this.btnIptal.Size = new System.Drawing.Size(105, 34);
             this.btnIptal.TabIndex = 7;
@@ -193,13 +200,14 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.CancelButton = this.btnIptal;
-            this.ClientSize = new System.Drawing.Size(392, 322);
+            this.ClientSize = new System.Drawing.Size(392, 342);
             this.Controls.Add(this.lblTur);
             this.Controls.Add(this.lblTarih);
             this.Controls.Add(this.lblAciklama);
             this.Controls.Add(this.lblKategori);
             this.Controls.Add(this.lblHesap);
             this.Controls.Add(this.lblTutar);
+            this.Controls.Add(this.lblOneri);
             this.Controls.Add(this.rdoTur);
             this.Controls.Add(this.dtTarih);
             this.Controls.Add(this.txtAciklama);
@@ -234,6 +242,7 @@
         private DevExpress.XtraEditors.LabelControl lblKategori;
         private DevExpress.XtraEditors.LabelControl lblHesap;
         private DevExpress.XtraEditors.LabelControl lblTutar;
+        private DevExpress.XtraEditors.LabelControl lblOneri;
         private DevExpress.XtraEditors.RadioGroup rdoTur;
         private DevExpress.XtraEditors.DateEdit dtTarih;
         private DevExpress.XtraEditors.TextEdit txtAciklama;
