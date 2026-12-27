@@ -39,6 +39,7 @@
             this.btnButceler = new DevExpress.XtraBars.BarButtonItem();
             this.btnOzet = new DevExpress.XtraBars.BarButtonItem();
             this.btnAnaliz = new DevExpress.XtraBars.BarButtonItem();
+            this.btnPdf = new DevExpress.XtraBars.BarButtonItem();
             this.btnAyarlar = new DevExpress.XtraBars.BarButtonItem();
             this.sayfaAna = new DevExpress.XtraBars.Ribbon.RibbonPage();
             this.grupAy = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
@@ -94,9 +95,10 @@
                 this.btnButceler,
                 this.btnOzet,
                 this.btnAnaliz,
+                this.btnPdf,
                 this.btnAyarlar});
             this.ribbon.Location = new System.Drawing.Point(0, 0);
-            this.ribbon.MaxItemId = 12;
+            this.ribbon.MaxItemId = 13;
             this.ribbon.Name = "ribbon";
             this.ribbon.Pages.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPage[] { this.sayfaAna });
             this.ribbon.ShowApplicationButton = DevExpress.Utils.DefaultBoolean.False;
@@ -194,6 +196,15 @@
             this.btnAnaliz.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
             this.btnAnaliz.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.btnAnaliz_ItemClick);
             // 
+            // btnPdf
+            // 
+            this.btnPdf.Caption = "PDF Rapor";
+            this.btnPdf.Id = 12;
+            this.btnPdf.ImageOptions.ImageUri.Uri = "SvgImages/Export/ExportToPDF.svg";
+            this.btnPdf.Name = "btnPdf";
+            this.btnPdf.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
+            this.btnPdf.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.btnPdf_ItemClick);
+            // 
             // btnAyarlar
             // 
             this.btnAyarlar.Caption = "Ayarlar";
@@ -230,6 +241,7 @@
             // 
             this.grupRaporlar.ItemLinks.Add(this.btnOzet);
             this.grupRaporlar.ItemLinks.Add(this.btnAnaliz);
+            this.grupRaporlar.ItemLinks.Add(this.btnPdf);
             this.grupRaporlar.Name = "grupRaporlar";
             this.grupRaporlar.Text = "Raporlar";
             // 
@@ -451,6 +463,7 @@
         private DevExpress.XtraBars.BarButtonItem btnButceler;
         private DevExpress.XtraBars.BarButtonItem btnOzet;
         private DevExpress.XtraBars.BarButtonItem btnAnaliz;
+        private DevExpress.XtraBars.BarButtonItem btnPdf;
         private DevExpress.XtraBars.BarButtonItem btnAyarlar;
         private DevExpress.XtraBars.Ribbon.RibbonPage sayfaAna;
         private DevExpress.XtraBars.Ribbon.RibbonPageGroup grupAy;

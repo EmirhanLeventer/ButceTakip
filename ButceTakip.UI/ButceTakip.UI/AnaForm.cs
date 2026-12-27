@@ -1,4 +1,6 @@
+using System.Diagnostics;
 using System.Globalization;
+using System.IO;
 using System.Net.Http;
 using ButceTakip.Core;
 using ButceTakip.Data;
@@ -76,6 +78,62 @@ namespace ButceTakip.UI
 
         private void btnAyarlar_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e) =>
             EkranAc(new AyarlarForm(_anahtarDeposu));
+
+        private void btnPdf_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            try
+            {
+                List<Islem> islemler = _ozet.AyinIslemleri(_ay.Year, _ay.Month);
+                if (islemler.Count == 0)
+                {
+                    XtraMessageBox.Show("Bu ayda işlem yok, rapor hazırlanamaz.",
+                        "PDF Rapor", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                using var pencere = new SaveFileDialog
+                {
+                    Title = "Raporu Kaydet",
+                    Filter = "PDF dosyası (*.pdf)|*.pdf",
+                    FileName = $"Butce_Raporu_{_ay:yyyy_MM}.pdf"
+                };
+                if (pencere.ShowDialog(this) != DialogResult.OK)
+                    return;
+
+                RaporuKaydet(islemler, pencere.FileName);
+
+                if (XtraMessageBox.Show("Rapor kaydedildi. Şimdi açılsın mı?",
+                        "PDF Rapor", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                    Process.Start(new ProcessStartInfo(pencere.FileName) { UseShellExecute = true });
+            }
+            catch (IOException)
+            {
+                XtraMessageBox.Show(
+                    "Rapor kaydedilemedi. Aynı adlı PDF açıksa kapatıp tekrar deneyin.",
+                    "PDF Rapor", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            catch (Exception hata)
+            {
+                XtraMessageBox.Show(
+                    "Rapor hazırlanamadı: " + hata.Message,
+                    "Bütçe Takip", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void RaporuKaydet(List<Islem> islemler, string dosya)
+        {
+            // Rapor yeni analiz yazdırmaz, varsa kayıtlı son analizi kullanır
+            var analizler = new AnalizServisi(new Repository<AiAnaliz>(_db), _ozet, _butce, YapayZekaOlustur());
+
+            using var rapor = new AylikRapor(
+                _ozet.AylikOzetGetir(_ay.Year, _ay.Month),
+                _ozet.KategoriyeGoreHarcama(_ay.Year, _ay.Month),
+                _butce.DurumlariGetir(_ay.Year, _ay.Month),
+                islemler,
+                analizler.SonAnalizGetir(_ay.Year, _ay.Month));
+
+            rapor.ExportToPdf(dosya);
+        }
 
         // Her açılışta anahtar yeniden okunur, ayarlarda değişince program kapatılmadan geçerli olur
         private GeminiServisi YapayZekaOlustur() =>

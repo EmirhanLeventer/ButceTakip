@@ -46,7 +46,7 @@ public class OzetServisi
             .OrderByDescending(k => k.Toplam)
             .ToList();
 
-    private List<Islem> AyinIslemleri(int yil, int ay)
+    public List<Islem> AyinIslemleri(int yil, int ay)
     {
         if (ay < 1 || ay > 12)
             throw new ArgumentException("Ay 1 ile 12 arasında olmalıdır.");

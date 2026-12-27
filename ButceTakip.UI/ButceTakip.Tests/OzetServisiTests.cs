@@ -30,6 +30,24 @@ public class OzetServisiTests : IDisposable
         _islemler.Ekle(new Gider(tutar, "Harcama", tarih) { KategoriId = kategoriId, HesapId = Nakit });
 
     [Fact]
+    public void AyinIslemleri_SadeceOAyiKategoriVeHesaplaGetirir()
+    {
+        GelirEkle(20000m, new DateTime(2026, 12, 1));
+        GiderEkle(150m, Market, new DateTime(2026, 12, 31, 23, 59, 0));
+        GiderEkle(300m, Market, new DateTime(2026, 11, 30));
+        GiderEkle(400m, Market, new DateTime(2025, 12, 10));
+
+        List<Islem> islemler = _servis.AyinIslemleri(2026, 12);
+
+        Assert.Equal(new[] { 150m, 20000m }, islemler.Select(i => i.Tutar));
+        Assert.All(islemler, i => Assert.True(i.Kategori != null && i.Hesap != null));
+    }
+
+    [Fact]
+    public void AyinIslemleri_IslemYoksaBosListeDoner() =>
+        Assert.Empty(_servis.AyinIslemleri(2026, 12));
+
+    [Fact]
     public void AylikOzet_GelirVeGideriAyriToplar()
     {
         GelirEkle(20000m, new DateTime(2026, 12, 1));
