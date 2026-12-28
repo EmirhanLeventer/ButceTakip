@@ -33,6 +33,8 @@ public class GeminiServisiTests
     [Theory]
     [InlineData("Ulaşım")]
     [InlineData(" ulaşım\n")]
+    [InlineData("Ulaşım.")]
+    [InlineData("**Ulaşım**")]
     public async Task GemininSectigiKategoriyiDondurur(string metin)
     {
         _sunucu.Govde = Cevap(metin);

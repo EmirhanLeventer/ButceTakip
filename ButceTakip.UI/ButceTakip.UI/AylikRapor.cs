@@ -117,7 +117,7 @@ namespace ButceTakip.UI
         {
             BaslikEkle("İşlemler");
 
-            DataSource = islemler.OrderBy(i => i.Tarih).Select(i => new IslemSatiri(i)).ToList();
+            DataSource = islemler.OrderBy(i => i.Tarih).ThenBy(i => i.Id).Select(i => new IslemSatiri(i)).ToList();
 
             // Sütun başlıkları yeni sayfada tekrar yazılsın
             var baslik = new GroupHeaderBand { HeightF = SatirYuksekligi, RepeatEveryPage = true };

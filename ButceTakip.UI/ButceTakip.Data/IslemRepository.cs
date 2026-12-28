@@ -18,5 +18,7 @@ public class IslemRepository : Repository<Islem>
             .Include(i => i.Kategori)
             .Include(i => i.Hesap)
             .OrderByDescending(i => i.Tarih)
+            // Aynı gün içinde son eklenen üstte olsun
+            .ThenByDescending(i => i.Id)
             .ToList();
 }

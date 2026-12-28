@@ -41,9 +41,12 @@ public class GeminiServisi : IYapayZekaServisi
         {
             string cevap = await SorAsync(SoruHazirla(aciklama, kategoriler));
 
+            // Cevap "Market." veya "**Market**" gibi gelebilir, adın çevresindeki işaretler atılır
+            string ad = cevap.Trim(' ', '\n', '\r', '.', '*', '"');
+
             // Listede olmayan bir ad gelirse null döner, seçimi kullanıcı yapar
             return kategoriler.FirstOrDefault(k =>
-                k.Ad.Equals(cevap.Trim(), StringComparison.OrdinalIgnoreCase));
+                k.Ad.Equals(ad, StringComparison.OrdinalIgnoreCase));
         }
         catch (Exception hata) when (hata is HttpRequestException or TaskCanceledException or JsonException)
         {
