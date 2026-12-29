@@ -110,4 +110,21 @@ public class IslemServisiTests : IDisposable
 
         Assert.Equal(Market, Assert.Single(_islemler.Listele()).KategoriId);
     }
+
+    // Yıl kutusuna yanlışlıkla 0026 yazılırsa veya tarih boş kalırsa
+    [Theory]
+    [InlineData(1)]
+    [InlineData(26)]
+    [InlineData(1999)]
+    [InlineData(2101)]
+    public void YiliYanlisIslemKaydedilmez(int yil)
+    {
+        Gider gider = YeniGider(Market);
+        gider.Tarih = new DateTime(yil, 1, 1);
+
+        var hata = Assert.Throws<ArgumentException>(() => _servis.Ekle(gider));
+
+        Assert.Contains("tarih", hata.Message);
+        Assert.Empty(_islemler.Listele());
+    }
 }

@@ -69,7 +69,7 @@
             this.spnBakiye.Properties.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             this.spnBakiye.Properties.EditFormat.FormatString = "n2";
             this.spnBakiye.Properties.EditFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
-            this.spnBakiye.Properties.MaskSettings.Set("mask", "n2");
+            this.spnBakiye.Properties.MaskSettings.Set("mask", "###,###,##0.00");
             this.spnBakiye.Properties.MaxValue = new decimal(new int[] { 1000000000, 0, 0, 0 });
             this.spnBakiye.Properties.MinValue = new decimal(new int[] { 1000000000, 0, 0, -2147483648 });
             this.spnBakiye.Size = new System.Drawing.Size(260, 28);

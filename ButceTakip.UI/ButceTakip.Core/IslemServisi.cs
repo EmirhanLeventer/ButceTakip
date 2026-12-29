@@ -39,6 +39,10 @@ public class IslemServisi
         if (_hesaplar.Getir(islem.HesapId) == null)
             throw new ArgumentException("Lütfen bir hesap seçin.");
 
+        // Yıl yanlış yazılırsa (ör. 0026) işlem hiçbir ayda görünmezdi
+        if (islem.Tarih.Year < 2000 || islem.Tarih.Year > 2100)
+            throw new ArgumentException("Lütfen geçerli bir tarih girin.");
+
         if (islem is Gelir && kategori.Tur != KategoriTuru.Gelir)
             throw new ArgumentException($"\"{kategori.Ad}\" bir gider kategorisi, gelir için kullanılamaz.");
 

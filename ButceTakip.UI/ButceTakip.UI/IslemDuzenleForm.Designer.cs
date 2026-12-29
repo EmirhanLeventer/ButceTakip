@@ -171,7 +171,7 @@
             this.spnTutar.Properties.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             this.spnTutar.Properties.EditFormat.FormatString = "n2";
             this.spnTutar.Properties.EditFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
-            this.spnTutar.Properties.MaskSettings.Set("mask", "n2");
+            this.spnTutar.Properties.MaskSettings.Set("mask", "###,###,##0.00");
             this.spnTutar.Properties.MaxValue = new decimal(new int[] { 1000000000, 0, 0, 0 });
             this.spnTutar.Size = new System.Drawing.Size(260, 28);
             this.spnTutar.TabIndex = 5;

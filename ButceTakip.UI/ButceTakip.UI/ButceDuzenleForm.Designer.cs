@@ -77,7 +77,7 @@
             this.spnLimit.Properties.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             this.spnLimit.Properties.EditFormat.FormatString = "n2";
             this.spnLimit.Properties.EditFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
-            this.spnLimit.Properties.MaskSettings.Set("mask", "n2");
+            this.spnLimit.Properties.MaskSettings.Set("mask", "###,###,##0.00");
             this.spnLimit.Properties.MaxValue = new decimal(new int[] { 1000000000, 0, 0, 0 });
             this.spnLimit.Size = new System.Drawing.Size(260, 28);
             this.spnLimit.TabIndex = 1;

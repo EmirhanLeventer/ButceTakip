@@ -76,8 +76,14 @@ namespace ButceTakip.UI
         private void DuzenlemeAc(int? islemId)
         {
             using var form = new IslemDuzenleForm(_db, islemId, _yapayZeka);
-            if (form.ShowDialog(this) == DialogResult.OK)
-                ListeyiYenile();
+            if (form.ShowDialog(this) != DialogResult.OK)
+                return;
+
+            ListeyiYenile();
+
+            // Düzenlenen işlem seçili kalsın, seçim listenin başına atlamasın
+            if (islemId != null)
+                viewIslemler.FocusedRowHandle = viewIslemler.LocateByValue(nameof(IslemSatiri.Id), islemId.Value);
         }
 
         private void btnSil_Click(object sender, EventArgs e)
