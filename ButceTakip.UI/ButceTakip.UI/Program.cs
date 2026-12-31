@@ -1,6 +1,5 @@
 ﻿using System.Globalization;
 using ButceTakip.Data;
-using DevExpress.LookAndFeel;
 using DevExpress.XtraEditors;
 using DevExpress.XtraEditors.Controls;
 
@@ -20,7 +19,7 @@ namespace ButceTakip.UI
             // Tarih ve para her bilgisayarda Türkçe biçimde yazılsın
             CultureInfo.CurrentCulture = new CultureInfo("tr-TR");
             Localizer.Active = new TurkceYazilar();
-            UserLookAndFeel.Default.SetSkinStyle(SkinStyle.WXI);
+            Tema.Uygula(koyu: true);
 
             try
             {

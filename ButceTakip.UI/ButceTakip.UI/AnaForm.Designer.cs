@@ -41,6 +41,7 @@
             btnAnaliz = new DevExpress.XtraBars.BarButtonItem();
             btnPdf = new DevExpress.XtraBars.BarButtonItem();
             btnAyarlar = new DevExpress.XtraBars.BarButtonItem();
+            btnTema = new DevExpress.XtraBars.BarButtonItem();
             sayfaAna = new DevExpress.XtraBars.Ribbon.RibbonPage();
             grupAy = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
             grupKayitlar = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
@@ -83,9 +84,9 @@
             // ribbon
             // 
             ribbon.ExpandCollapseItem.Id = 0;
-            ribbon.Items.AddRange(new DevExpress.XtraBars.BarItem[] { ribbon.ExpandCollapseItem, btnOncekiAy, btnBuAy, btnSonrakiAy, btnYenile, btnIslemler, btnKategoriler, btnHesaplar, btnButceler, btnOzet, btnAnaliz, btnPdf, btnAyarlar });
+            ribbon.Items.AddRange(new DevExpress.XtraBars.BarItem[] { ribbon.ExpandCollapseItem, btnOncekiAy, btnBuAy, btnSonrakiAy, btnYenile, btnIslemler, btnKategoriler, btnHesaplar, btnButceler, btnOzet, btnAnaliz, btnPdf, btnAyarlar, btnTema });
             ribbon.Location = new Point(0, 0);
-            ribbon.MaxItemId = 13;
+            ribbon.MaxItemId = 14;
             ribbon.Name = "ribbon";
             ribbon.Pages.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPage[] { sayfaAna });
             ribbon.ShowApplicationButton = DevExpress.Utils.DefaultBoolean.False;
@@ -202,6 +203,15 @@
             btnAyarlar.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
             btnAyarlar.ItemClick += btnAyarlar_ItemClick;
             // 
+            // btnTema
+            // 
+            btnTema.Caption = "Koyu / Açık";
+            btnTema.Id = 13;
+            btnTema.ImageOptions.ImageUri.Uri = "SvgImages/Icon Builder/Weather_Moon.svg";
+            btnTema.Name = "btnTema";
+            btnTema.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
+            btnTema.ItemClick += btnTema_ItemClick;
+            // 
             // sayfaAna
             // 
             sayfaAna.Groups.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPageGroup[] { grupAy, grupKayitlar, grupRaporlar, grupEkran });
@@ -236,6 +246,7 @@
             // grupEkran
             // 
             grupEkran.ItemLinks.Add(btnYenile);
+            grupEkran.ItemLinks.Add(btnTema);
             grupEkran.ItemLinks.Add(btnAyarlar);
             grupEkran.Name = "grupEkran";
             grupEkran.Text = "Program";
@@ -275,6 +286,8 @@
             // grpGelir
             // 
             grpGelir.Controls.Add(lblGelir);
+            grpGelir.CaptionImageOptions.ImageUri.Uri = "SvgImages/Icon Builder/Business_DollarCircled.svg";
+            grpGelir.CaptionImageOptions.SvgImageSize = new Size(20, 20);
             grpGelir.Dock = DockStyle.Fill;
             grpGelir.Location = new Point(11, 3);
             grpGelir.Name = "grpGelir";
@@ -284,7 +297,7 @@
             // 
             // lblGelir
             // 
-            lblGelir.Appearance.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            lblGelir.Appearance.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
             lblGelir.Appearance.ForeColor = Color.ForestGreen;
             lblGelir.Appearance.Options.UseFont = true;
             lblGelir.Appearance.Options.UseForeColor = true;
@@ -301,6 +314,8 @@
             // grpGider
             // 
             grpGider.Controls.Add(lblGider);
+            grpGider.CaptionImageOptions.ImageUri.Uri = "SvgImages/Icon Builder/Business_Cash.svg";
+            grpGider.CaptionImageOptions.SvgImageSize = new Size(20, 20);
             grpGider.Dock = DockStyle.Fill;
             grpGider.Location = new Point(257, 3);
             grpGider.Name = "grpGider";
@@ -310,7 +325,7 @@
             // 
             // lblGider
             // 
-            lblGider.Appearance.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            lblGider.Appearance.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
             lblGider.Appearance.ForeColor = Color.Firebrick;
             lblGider.Appearance.Options.UseFont = true;
             lblGider.Appearance.Options.UseForeColor = true;
@@ -327,6 +342,8 @@
             // grpNet
             // 
             grpNet.Controls.Add(lblNet);
+            grpNet.CaptionImageOptions.ImageUri.Uri = "SvgImages/Icon Builder/Business_Calculator.svg";
+            grpNet.CaptionImageOptions.SvgImageSize = new Size(20, 20);
             grpNet.Dock = DockStyle.Fill;
             grpNet.Location = new Point(503, 3);
             grpNet.Name = "grpNet";
@@ -336,7 +353,7 @@
             // 
             // lblNet
             // 
-            lblNet.Appearance.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            lblNet.Appearance.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
             lblNet.Appearance.Options.UseFont = true;
             lblNet.Appearance.Options.UseTextOptions = true;
             lblNet.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
@@ -351,6 +368,8 @@
             // grpBakiye
             // 
             grpBakiye.Controls.Add(lblBakiye);
+            grpBakiye.CaptionImageOptions.ImageUri.Uri = "SvgImages/Icon Builder/Business_Bank.svg";
+            grpBakiye.CaptionImageOptions.SvgImageSize = new Size(20, 20);
             grpBakiye.Dock = DockStyle.Fill;
             grpBakiye.Location = new Point(749, 3);
             grpBakiye.Name = "grpBakiye";
@@ -360,7 +379,7 @@
             // 
             // lblBakiye
             // 
-            lblBakiye.Appearance.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            lblBakiye.Appearance.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
             lblBakiye.Appearance.Options.UseFont = true;
             lblBakiye.Appearance.Options.UseTextOptions = true;
             lblBakiye.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
@@ -391,6 +410,8 @@
             // grpUyarilar
             // 
             grpUyarilar.Controls.Add(lstUyarilar);
+            grpUyarilar.CaptionImageOptions.ImageUri.Uri = "SvgImages/Icon Builder/Security_WarningCircled1.svg";
+            grpUyarilar.CaptionImageOptions.SvgImageSize = new Size(20, 20);
             grpUyarilar.Dock = DockStyle.Fill;
             grpUyarilar.Location = new Point(11, 3);
             grpUyarilar.Name = "grpUyarilar";
@@ -401,6 +422,7 @@
             // lstUyarilar
             // 
             lstUyarilar.Dock = DockStyle.Fill;
+            lstUyarilar.ItemHeight = 28;
             lstUyarilar.Location = new Point(2, 23);
             lstUyarilar.Name = "lstUyarilar";
             lstUyarilar.SelectionMode = SelectionMode.None;
@@ -410,6 +432,8 @@
             // grpSonIslemler
             // 
             grpSonIslemler.Controls.Add(lstSonIslemler);
+            grpSonIslemler.CaptionImageOptions.ImageUri.Uri = "SvgImages/Icon Builder/Business_Money.svg";
+            grpSonIslemler.CaptionImageOptions.SvgImageSize = new Size(20, 20);
             grpSonIslemler.Dock = DockStyle.Fill;
             grpSonIslemler.Location = new Point(503, 3);
             grpSonIslemler.Name = "grpSonIslemler";
@@ -420,11 +444,13 @@
             // lstSonIslemler
             // 
             lstSonIslemler.Dock = DockStyle.Fill;
+            lstSonIslemler.ItemHeight = 28;
             lstSonIslemler.Location = new Point(2, 23);
             lstSonIslemler.Name = "lstSonIslemler";
             lstSonIslemler.SelectionMode = SelectionMode.None;
             lstSonIslemler.Size = new Size(482, 247);
             lstSonIslemler.TabIndex = 0;
+            lstSonIslemler.DrawItem += lstSonIslemler_DrawItem;
             // 
             // AnaForm
             // 
@@ -477,6 +503,7 @@
         private DevExpress.XtraBars.BarButtonItem btnAnaliz;
         private DevExpress.XtraBars.BarButtonItem btnPdf;
         private DevExpress.XtraBars.BarButtonItem btnAyarlar;
+        private DevExpress.XtraBars.BarButtonItem btnTema;
         private DevExpress.XtraBars.Ribbon.RibbonPage sayfaAna;
         private DevExpress.XtraBars.Ribbon.RibbonPageGroup grupAy;
         private DevExpress.XtraBars.Ribbon.RibbonPageGroup grupKayitlar;

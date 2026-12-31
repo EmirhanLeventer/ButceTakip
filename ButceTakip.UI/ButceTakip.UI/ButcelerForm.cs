@@ -2,6 +2,7 @@ using System.Globalization;
 using ButceTakip.Core;
 using ButceTakip.Data;
 using DevExpress.XtraEditors;
+using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Views.Grid;
 
 namespace ButceTakip.UI
@@ -19,6 +20,7 @@ namespace ButceTakip.UI
         public ButcelerForm(ButceDbContext db, DateTime ay)
         {
             InitializeComponent();
+            KullanimCubuguEkle();
 
             _db = db;
             _ay = ay;
@@ -111,11 +113,26 @@ namespace ButceTakip.UI
             ListeyiYenile();
         }
 
+        // Kullanım sütununda yüzdeye göre dolan bir çubuk gösterir, %100 ve üstü tam doludur
+        private void KullanimCubuguEkle()
+        {
+            var cubuk = new FormatConditionRuleDataBar
+            {
+                MinimumType = FormatConditionValueType.Number,
+                Minimum = 0,
+                MaximumType = FormatConditionValueType.Number,
+                Maximum = 100,
+                PredefinedName = "Blue"
+            };
+
+            viewButceler.FormatRules.Add(new GridFormatRule { Column = colKullanimYuzdesi, Rule = cubuk });
+        }
+
         // Aşılan bütçenin satırı kırmızı yazılır
         private void viewButceler_RowCellStyle(object sender, RowCellStyleEventArgs e)
         {
             if (viewButceler.GetRow(e.RowHandle) is ButceSatiri { Asildi: true })
-                e.Appearance.ForeColor = Color.Firebrick;
+                e.Appearance.ForeColor = Tema.GiderRengi;
         }
 
         private void HataGoster(string mesaj) =>

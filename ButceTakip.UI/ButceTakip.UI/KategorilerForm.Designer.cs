@@ -113,6 +113,8 @@
             this.viewKategoriler.OptionsMenu.EnableColumnMenu = false;
             this.viewKategoriler.OptionsSelection.EnableAppearanceFocusedCell = false;
             this.viewKategoriler.OptionsView.ShowGroupPanel = false;
+            this.viewKategoriler.OptionsView.EnableAppearanceEvenRow = true;
+            this.viewKategoriler.RowHeight = 30;
             this.viewKategoriler.FocusedRowChanged += new DevExpress.XtraGrid.Views.Base.FocusedRowChangedEventHandler(this.viewKategoriler_FocusedRowChanged);
             this.viewKategoriler.RowClick += new DevExpress.XtraGrid.Views.Grid.RowClickEventHandler(this.viewKategoriler_RowClick);
             this.viewKategoriler.RowCountChanged += new System.EventHandler(this.viewKategoriler_RowCountChanged);

@@ -79,6 +79,13 @@ namespace ButceTakip.UI
         private void btnAyarlar_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e) =>
             EkranAc(new AyarlarForm(_anahtarDeposu));
 
+        private void btnTema_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            Tema.Uygula(!Tema.Koyu);
+            // Gelir ve gider renkleri yeni temaya göre yazılsın
+            EkraniYenile();
+        }
+
         private void btnPdf_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
             try
@@ -182,6 +189,19 @@ namespace ButceTakip.UI
             lblGider.Text = ParaBicimi.Yaz(ozet.ToplamGider);
             lblNet.Text = ParaBicimi.Yaz(ozet.Net);
             lblBakiye.Text = ParaBicimi.Yaz(_hesaplar.Listele().Sum(h => h.GuncelBakiye()));
+
+            lblGelir.Appearance.ForeColor = Tema.GelirRengi;
+            lblGider.Appearance.ForeColor = Tema.GiderRengi;
+        }
+
+        // Son işlemlerde gelir yeşil, gider kırmızı yazılır
+        private void lstSonIslemler_DrawItem(object sender, ListBoxDrawItemEventArgs e)
+        {
+            string yazi = e.Item?.ToString() ?? "";
+            if (yazi.Contains("   +"))
+                e.Appearance.ForeColor = Tema.GelirRengi;
+            else if (yazi.Contains("   -"))
+                e.Appearance.ForeColor = Tema.GiderRengi;
         }
 
         private void UyarilariDoldur()

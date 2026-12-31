@@ -121,6 +121,8 @@
             this.viewButceler.OptionsMenu.EnableColumnMenu = false;
             this.viewButceler.OptionsSelection.EnableAppearanceFocusedCell = false;
             this.viewButceler.OptionsView.ShowGroupPanel = false;
+            this.viewButceler.OptionsView.EnableAppearanceEvenRow = true;
+            this.viewButceler.RowHeight = 30;
             this.viewButceler.FocusedRowChanged += new DevExpress.XtraGrid.Views.Base.FocusedRowChangedEventHandler(this.viewButceler_FocusedRowChanged);
             this.viewButceler.RowClick += new DevExpress.XtraGrid.Views.Grid.RowClickEventHandler(this.viewButceler_RowClick);
             this.viewButceler.RowCellStyle += new DevExpress.XtraGrid.Views.Grid.RowCellStyleEventHandler(this.viewButceler_RowCellStyle);
@@ -185,7 +187,7 @@
             this.colKullanimYuzdesi.Name = "colKullanimYuzdesi";
             this.colKullanimYuzdesi.Visible = true;
             this.colKullanimYuzdesi.VisibleIndex = 4;
-            this.colKullanimYuzdesi.Width = 90;
+            this.colKullanimYuzdesi.Width = 140;
             // 
             // colDurum
             // 

@@ -117,6 +117,8 @@
             this.viewHesaplar.OptionsSelection.EnableAppearanceFocusedCell = false;
             this.viewHesaplar.OptionsView.ShowFooter = true;
             this.viewHesaplar.OptionsView.ShowGroupPanel = false;
+            this.viewHesaplar.OptionsView.EnableAppearanceEvenRow = true;
+            this.viewHesaplar.RowHeight = 30;
             this.viewHesaplar.FocusedRowChanged += new DevExpress.XtraGrid.Views.Base.FocusedRowChangedEventHandler(this.viewHesaplar_FocusedRowChanged);
             this.viewHesaplar.RowClick += new DevExpress.XtraGrid.Views.Grid.RowClickEventHandler(this.viewHesaplar_RowClick);
             this.viewHesaplar.RowCountChanged += new System.EventHandler(this.viewHesaplar_RowCountChanged);

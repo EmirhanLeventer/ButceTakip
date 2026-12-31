@@ -114,7 +114,7 @@ namespace ButceTakip.UI
         private void viewIslemler_RowCellStyle(object sender, RowCellStyleEventArgs e)
         {
             if (e.Column == colTutar && viewIslemler.GetRow(e.RowHandle) is IslemSatiri satir)
-                e.Appearance.ForeColor = satir.Tutar > 0 ? Color.ForestGreen : Color.Firebrick;
+                e.Appearance.ForeColor = satir.Tutar > 0 ? Tema.GelirRengi : Tema.GiderRengi;
         }
 
         private void HataGoster(string mesaj) =>

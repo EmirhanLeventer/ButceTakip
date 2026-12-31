@@ -123,6 +123,8 @@
             this.viewIslemler.OptionsSelection.EnableAppearanceFocusedCell = false;
             this.viewIslemler.OptionsView.ShowFooter = true;
             this.viewIslemler.OptionsView.ShowGroupPanel = false;
+            this.viewIslemler.OptionsView.EnableAppearanceEvenRow = true;
+            this.viewIslemler.RowHeight = 30;
             this.viewIslemler.FocusedRowChanged += new DevExpress.XtraGrid.Views.Base.FocusedRowChangedEventHandler(this.viewIslemler_FocusedRowChanged);
             this.viewIslemler.RowCellStyle += new DevExpress.XtraGrid.Views.Grid.RowCellStyleEventHandler(this.viewIslemler_RowCellStyle);
             this.viewIslemler.RowClick += new DevExpress.XtraGrid.Views.Grid.RowClickEventHandler(this.viewIslemler_RowClick);
