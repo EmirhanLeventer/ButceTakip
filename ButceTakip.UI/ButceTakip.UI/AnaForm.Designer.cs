@@ -28,426 +28,438 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.ribbon = new DevExpress.XtraBars.Ribbon.RibbonControl();
-            this.btnOncekiAy = new DevExpress.XtraBars.BarButtonItem();
-            this.btnBuAy = new DevExpress.XtraBars.BarButtonItem();
-            this.btnSonrakiAy = new DevExpress.XtraBars.BarButtonItem();
-            this.btnYenile = new DevExpress.XtraBars.BarButtonItem();
-            this.btnIslemler = new DevExpress.XtraBars.BarButtonItem();
-            this.btnKategoriler = new DevExpress.XtraBars.BarButtonItem();
-            this.btnHesaplar = new DevExpress.XtraBars.BarButtonItem();
-            this.btnButceler = new DevExpress.XtraBars.BarButtonItem();
-            this.btnOzet = new DevExpress.XtraBars.BarButtonItem();
-            this.btnAnaliz = new DevExpress.XtraBars.BarButtonItem();
-            this.btnPdf = new DevExpress.XtraBars.BarButtonItem();
-            this.btnAyarlar = new DevExpress.XtraBars.BarButtonItem();
-            this.sayfaAna = new DevExpress.XtraBars.Ribbon.RibbonPage();
-            this.grupAy = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
-            this.grupKayitlar = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
-            this.grupRaporlar = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
-            this.grupEkran = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
-            this.lblAy = new DevExpress.XtraEditors.LabelControl();
-            this.tabloKartlar = new System.Windows.Forms.TableLayoutPanel();
-            this.grpGelir = new DevExpress.XtraEditors.GroupControl();
-            this.lblGelir = new DevExpress.XtraEditors.LabelControl();
-            this.grpGider = new DevExpress.XtraEditors.GroupControl();
-            this.lblGider = new DevExpress.XtraEditors.LabelControl();
-            this.grpNet = new DevExpress.XtraEditors.GroupControl();
-            this.lblNet = new DevExpress.XtraEditors.LabelControl();
-            this.grpBakiye = new DevExpress.XtraEditors.GroupControl();
-            this.lblBakiye = new DevExpress.XtraEditors.LabelControl();
-            this.tabloListeler = new System.Windows.Forms.TableLayoutPanel();
-            this.grpUyarilar = new DevExpress.XtraEditors.GroupControl();
-            this.lstUyarilar = new DevExpress.XtraEditors.ListBoxControl();
-            this.grpSonIslemler = new DevExpress.XtraEditors.GroupControl();
-            this.lstSonIslemler = new DevExpress.XtraEditors.ListBoxControl();
-            ((System.ComponentModel.ISupportInitialize)(this.ribbon)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.grpGelir)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.grpGider)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.grpNet)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.grpBakiye)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.grpUyarilar)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.grpSonIslemler)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.lstUyarilar)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.lstSonIslemler)).BeginInit();
-            this.tabloKartlar.SuspendLayout();
-            this.grpGelir.SuspendLayout();
-            this.grpGider.SuspendLayout();
-            this.grpNet.SuspendLayout();
-            this.grpBakiye.SuspendLayout();
-            this.grpUyarilar.SuspendLayout();
-            this.grpSonIslemler.SuspendLayout();
-            this.tabloListeler.SuspendLayout();
-            this.SuspendLayout();
+            ribbon = new DevExpress.XtraBars.Ribbon.RibbonControl();
+            btnOncekiAy = new DevExpress.XtraBars.BarButtonItem();
+            btnBuAy = new DevExpress.XtraBars.BarButtonItem();
+            btnSonrakiAy = new DevExpress.XtraBars.BarButtonItem();
+            btnYenile = new DevExpress.XtraBars.BarButtonItem();
+            btnIslemler = new DevExpress.XtraBars.BarButtonItem();
+            btnKategoriler = new DevExpress.XtraBars.BarButtonItem();
+            btnHesaplar = new DevExpress.XtraBars.BarButtonItem();
+            btnButceler = new DevExpress.XtraBars.BarButtonItem();
+            btnOzet = new DevExpress.XtraBars.BarButtonItem();
+            btnAnaliz = new DevExpress.XtraBars.BarButtonItem();
+            btnPdf = new DevExpress.XtraBars.BarButtonItem();
+            btnAyarlar = new DevExpress.XtraBars.BarButtonItem();
+            sayfaAna = new DevExpress.XtraBars.Ribbon.RibbonPage();
+            grupAy = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
+            grupKayitlar = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
+            grupRaporlar = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
+            grupEkran = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
+            lblAy = new DevExpress.XtraEditors.LabelControl();
+            tabloKartlar = new TableLayoutPanel();
+            grpGelir = new DevExpress.XtraEditors.GroupControl();
+            lblGelir = new DevExpress.XtraEditors.LabelControl();
+            grpGider = new DevExpress.XtraEditors.GroupControl();
+            lblGider = new DevExpress.XtraEditors.LabelControl();
+            grpNet = new DevExpress.XtraEditors.GroupControl();
+            lblNet = new DevExpress.XtraEditors.LabelControl();
+            grpBakiye = new DevExpress.XtraEditors.GroupControl();
+            lblBakiye = new DevExpress.XtraEditors.LabelControl();
+            tabloListeler = new TableLayoutPanel();
+            grpUyarilar = new DevExpress.XtraEditors.GroupControl();
+            lstUyarilar = new DevExpress.XtraEditors.ListBoxControl();
+            grpSonIslemler = new DevExpress.XtraEditors.GroupControl();
+            lstSonIslemler = new DevExpress.XtraEditors.ListBoxControl();
+            ((System.ComponentModel.ISupportInitialize)ribbon).BeginInit();
+            tabloKartlar.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)grpGelir).BeginInit();
+            grpGelir.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)grpGider).BeginInit();
+            grpGider.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)grpNet).BeginInit();
+            grpNet.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)grpBakiye).BeginInit();
+            grpBakiye.SuspendLayout();
+            tabloListeler.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)grpUyarilar).BeginInit();
+            grpUyarilar.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)lstUyarilar).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)grpSonIslemler).BeginInit();
+            grpSonIslemler.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)lstSonIslemler).BeginInit();
+            SuspendLayout();
             // 
             // ribbon
             // 
-            this.ribbon.ExpandCollapseItem.Id = 0;
-            this.ribbon.Items.AddRange(new DevExpress.XtraBars.BarItem[] {
-                this.ribbon.ExpandCollapseItem,
-                this.btnOncekiAy,
-                this.btnBuAy,
-                this.btnSonrakiAy,
-                this.btnYenile,
-                this.btnIslemler,
-                this.btnKategoriler,
-                this.btnHesaplar,
-                this.btnButceler,
-                this.btnOzet,
-                this.btnAnaliz,
-                this.btnPdf,
-                this.btnAyarlar});
-            this.ribbon.Location = new System.Drawing.Point(0, 0);
-            this.ribbon.MaxItemId = 13;
-            this.ribbon.Name = "ribbon";
-            this.ribbon.Pages.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPage[] { this.sayfaAna });
-            this.ribbon.ShowApplicationButton = DevExpress.Utils.DefaultBoolean.False;
-            this.ribbon.ShowToolbarCustomizeItem = false;
-            this.ribbon.ToolbarLocation = DevExpress.XtraBars.Ribbon.RibbonQuickAccessToolbarLocation.Hidden;
-            this.ribbon.Size = new System.Drawing.Size(1000, 158);
+            ribbon.ExpandCollapseItem.Id = 0;
+            ribbon.Items.AddRange(new DevExpress.XtraBars.BarItem[] { ribbon.ExpandCollapseItem, btnOncekiAy, btnBuAy, btnSonrakiAy, btnYenile, btnIslemler, btnKategoriler, btnHesaplar, btnButceler, btnOzet, btnAnaliz, btnPdf, btnAyarlar });
+            ribbon.Location = new Point(0, 0);
+            ribbon.MaxItemId = 13;
+            ribbon.Name = "ribbon";
+            ribbon.Pages.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPage[] { sayfaAna });
+            ribbon.ShowApplicationButton = DevExpress.Utils.DefaultBoolean.False;
+            ribbon.ShowToolbarCustomizeItem = false;
+            ribbon.Size = new Size(1000, 158);
+            ribbon.Toolbar.ShowCustomizeItem = false;
+            ribbon.ToolbarLocation = DevExpress.XtraBars.Ribbon.RibbonQuickAccessToolbarLocation.Hidden;
             // 
             // btnOncekiAy
             // 
-            this.btnOncekiAy.Caption = "Önceki Ay";
-            this.btnOncekiAy.Id = 1;
-            this.btnOncekiAy.ImageOptions.ImageUri.Uri = "SvgImages/Arrows/Prev.svg";
-            this.btnOncekiAy.Name = "btnOncekiAy";
-            this.btnOncekiAy.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
-            this.btnOncekiAy.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.btnOncekiAy_ItemClick);
+            btnOncekiAy.Caption = "Önceki Ay";
+            btnOncekiAy.Id = 1;
+            btnOncekiAy.ImageOptions.ImageUri.Uri = "SvgImages/Arrows/Prev.svg";
+            btnOncekiAy.Name = "btnOncekiAy";
+            btnOncekiAy.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
+            btnOncekiAy.ItemClick += btnOncekiAy_ItemClick;
             // 
             // btnBuAy
             // 
-            this.btnBuAy.Caption = "Bu Ay";
-            this.btnBuAy.Id = 2;
-            this.btnBuAy.ImageOptions.ImageUri.Uri = "SvgImages/Scheduling/GoToToday.svg";
-            this.btnBuAy.Name = "btnBuAy";
-            this.btnBuAy.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
-            this.btnBuAy.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.btnBuAy_ItemClick);
+            btnBuAy.Caption = "Bu Ay";
+            btnBuAy.Id = 2;
+            btnBuAy.ImageOptions.ImageUri.Uri = "SvgImages/Scheduling/GoToToday.svg";
+            btnBuAy.Name = "btnBuAy";
+            btnBuAy.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
+            btnBuAy.ItemClick += btnBuAy_ItemClick;
             // 
             // btnSonrakiAy
             // 
-            this.btnSonrakiAy.Caption = "Sonraki Ay";
-            this.btnSonrakiAy.Id = 3;
-            this.btnSonrakiAy.ImageOptions.ImageUri.Uri = "SvgImages/Arrows/Next.svg";
-            this.btnSonrakiAy.Name = "btnSonrakiAy";
-            this.btnSonrakiAy.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
-            this.btnSonrakiAy.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.btnSonrakiAy_ItemClick);
+            btnSonrakiAy.Caption = "Sonraki Ay";
+            btnSonrakiAy.Id = 3;
+            btnSonrakiAy.ImageOptions.ImageUri.Uri = "SvgImages/Arrows/Next.svg";
+            btnSonrakiAy.Name = "btnSonrakiAy";
+            btnSonrakiAy.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
+            btnSonrakiAy.ItemClick += btnSonrakiAy_ItemClick;
             // 
             // btnYenile
             // 
-            this.btnYenile.Caption = "Yenile";
-            this.btnYenile.Id = 4;
-            this.btnYenile.ImageOptions.ImageUri.Uri = "SvgImages/Icon Builder/Actions_Refresh.svg";
-            this.btnYenile.Name = "btnYenile";
-            this.btnYenile.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
-            this.btnYenile.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.btnYenile_ItemClick);
+            btnYenile.Caption = "Yenile";
+            btnYenile.Id = 4;
+            btnYenile.ImageOptions.ImageUri.Uri = "SvgImages/Icon Builder/Actions_Refresh.svg";
+            btnYenile.Name = "btnYenile";
+            btnYenile.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
+            btnYenile.ItemClick += btnYenile_ItemClick;
             // 
             // btnIslemler
             // 
-            this.btnIslemler.Caption = "İşlemler";
-            this.btnIslemler.Id = 5;
-            this.btnIslemler.ImageOptions.ImageUri.Uri = "SvgImages/Icon Builder/Business_Money.svg";
-            this.btnIslemler.Name = "btnIslemler";
-            this.btnIslemler.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
-            this.btnIslemler.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.btnIslemler_ItemClick);
+            btnIslemler.Caption = "İşlemler";
+            btnIslemler.Id = 5;
+            btnIslemler.ImageOptions.ImageUri.Uri = "SvgImages/Icon Builder/Business_Money.svg";
+            btnIslemler.Name = "btnIslemler";
+            btnIslemler.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
+            btnIslemler.ItemClick += btnIslemler_ItemClick;
             // 
             // btnKategoriler
             // 
-            this.btnKategoriler.Caption = "Kategoriler";
-            this.btnKategoriler.Id = 6;
-            this.btnKategoriler.ImageOptions.ImageUri.Uri = "SvgImages/Business Objects/BO_Category.svg";
-            this.btnKategoriler.Name = "btnKategoriler";
-            this.btnKategoriler.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
-            this.btnKategoriler.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.btnKategoriler_ItemClick);
+            btnKategoriler.Caption = "Kategoriler";
+            btnKategoriler.Id = 6;
+            btnKategoriler.ImageOptions.ImageUri.Uri = "SvgImages/Business Objects/BO_Category.svg";
+            btnKategoriler.Name = "btnKategoriler";
+            btnKategoriler.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
+            btnKategoriler.ItemClick += btnKategoriler_ItemClick;
             // 
             // btnHesaplar
             // 
-            this.btnHesaplar.Caption = "Hesaplar";
-            this.btnHesaplar.Id = 7;
-            this.btnHesaplar.ImageOptions.ImageUri.Uri = "SvgImages/Icon Builder/Shopping_Wallet.svg";
-            this.btnHesaplar.Name = "btnHesaplar";
-            this.btnHesaplar.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
-            this.btnHesaplar.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.btnHesaplar_ItemClick);
+            btnHesaplar.Caption = "Hesaplar";
+            btnHesaplar.Id = 7;
+            btnHesaplar.ImageOptions.ImageUri.Uri = "SvgImages/Icon Builder/Shopping_Wallet.svg";
+            btnHesaplar.Name = "btnHesaplar";
+            btnHesaplar.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
+            btnHesaplar.ItemClick += btnHesaplar_ItemClick;
             // 
             // btnButceler
             // 
-            this.btnButceler.Caption = "Bütçeler";
-            this.btnButceler.Id = 8;
-            this.btnButceler.ImageOptions.ImageUri.Uri = "SvgImages/Icon Builder/Business_Target.svg";
-            this.btnButceler.Name = "btnButceler";
-            this.btnButceler.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
-            this.btnButceler.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.btnButceler_ItemClick);
+            btnButceler.Caption = "Bütçeler";
+            btnButceler.Id = 8;
+            btnButceler.ImageOptions.ImageUri.Uri = "SvgImages/Icon Builder/Business_Target.svg";
+            btnButceler.Name = "btnButceler";
+            btnButceler.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
+            btnButceler.ItemClick += btnButceler_ItemClick;
             // 
             // btnOzet
             // 
-            this.btnOzet.Caption = "Özet";
-            this.btnOzet.Id = 9;
-            this.btnOzet.ImageOptions.ImageUri.Uri = "SvgImages/Chart/ChartType_Bar.svg";
-            this.btnOzet.Name = "btnOzet";
-            this.btnOzet.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
-            this.btnOzet.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.btnOzet_ItemClick);
+            btnOzet.Caption = "Özet";
+            btnOzet.Id = 9;
+            btnOzet.ImageOptions.ImageUri.Uri = "SvgImages/Chart/ChartType_Bar.svg";
+            btnOzet.Name = "btnOzet";
+            btnOzet.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
+            btnOzet.ItemClick += btnOzet_ItemClick;
             // 
             // btnAnaliz
             // 
-            this.btnAnaliz.Caption = "Analiz";
-            this.btnAnaliz.Id = 10;
-            this.btnAnaliz.ImageOptions.ImageUri.Uri = "SvgImages/Icon Builder/Business_Idea.svg";
-            this.btnAnaliz.Name = "btnAnaliz";
-            this.btnAnaliz.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
-            this.btnAnaliz.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.btnAnaliz_ItemClick);
+            btnAnaliz.Caption = "Analiz";
+            btnAnaliz.Id = 10;
+            btnAnaliz.ImageOptions.ImageUri.Uri = "SvgImages/Icon Builder/Business_Idea.svg";
+            btnAnaliz.Name = "btnAnaliz";
+            btnAnaliz.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
+            btnAnaliz.ItemClick += btnAnaliz_ItemClick;
             // 
             // btnPdf
             // 
-            this.btnPdf.Caption = "PDF Rapor";
-            this.btnPdf.Id = 12;
-            this.btnPdf.ImageOptions.ImageUri.Uri = "SvgImages/Export/ExportToPDF.svg";
-            this.btnPdf.Name = "btnPdf";
-            this.btnPdf.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
-            this.btnPdf.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.btnPdf_ItemClick);
+            btnPdf.Caption = "PDF Rapor";
+            btnPdf.Id = 12;
+            btnPdf.ImageOptions.ImageUri.Uri = "SvgImages/Export/ExportToPDF.svg";
+            btnPdf.Name = "btnPdf";
+            btnPdf.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
+            btnPdf.ItemClick += btnPdf_ItemClick;
             // 
             // btnAyarlar
             // 
-            this.btnAyarlar.Caption = "Ayarlar";
-            this.btnAyarlar.Id = 11;
-            this.btnAyarlar.ImageOptions.ImageUri.Uri = "SvgImages/Icon Builder/Actions_Settings.svg";
-            this.btnAyarlar.Name = "btnAyarlar";
-            this.btnAyarlar.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
-            this.btnAyarlar.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.btnAyarlar_ItemClick);
+            btnAyarlar.Caption = "Ayarlar";
+            btnAyarlar.Id = 11;
+            btnAyarlar.ImageOptions.ImageUri.Uri = "SvgImages/Icon Builder/Actions_Settings.svg";
+            btnAyarlar.Name = "btnAyarlar";
+            btnAyarlar.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
+            btnAyarlar.ItemClick += btnAyarlar_ItemClick;
             // 
             // sayfaAna
             // 
-            this.sayfaAna.Groups.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPageGroup[] { this.grupAy, this.grupKayitlar, this.grupRaporlar, this.grupEkran });
-            this.sayfaAna.Name = "sayfaAna";
-            this.sayfaAna.Text = "Ana Sayfa";
+            sayfaAna.Groups.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPageGroup[] { grupAy, grupKayitlar, grupRaporlar, grupEkran });
+            sayfaAna.Name = "sayfaAna";
+            sayfaAna.Text = "Ana Sayfa";
             // 
             // grupAy
             // 
-            this.grupAy.ItemLinks.Add(this.btnOncekiAy);
-            this.grupAy.ItemLinks.Add(this.btnBuAy);
-            this.grupAy.ItemLinks.Add(this.btnSonrakiAy);
-            this.grupAy.Name = "grupAy";
-            this.grupAy.Text = "Ay seçimi";
+            grupAy.ItemLinks.Add(btnOncekiAy);
+            grupAy.ItemLinks.Add(btnBuAy);
+            grupAy.ItemLinks.Add(btnSonrakiAy);
+            grupAy.Name = "grupAy";
+            grupAy.Text = "Ay seçimi";
             // 
             // grupKayitlar
             // 
-            this.grupKayitlar.ItemLinks.Add(this.btnIslemler);
-            this.grupKayitlar.ItemLinks.Add(this.btnKategoriler);
-            this.grupKayitlar.ItemLinks.Add(this.btnHesaplar);
-            this.grupKayitlar.ItemLinks.Add(this.btnButceler);
-            this.grupKayitlar.Name = "grupKayitlar";
-            this.grupKayitlar.Text = "Kayıtlar";
+            grupKayitlar.ItemLinks.Add(btnIslemler);
+            grupKayitlar.ItemLinks.Add(btnKategoriler);
+            grupKayitlar.ItemLinks.Add(btnHesaplar);
+            grupKayitlar.ItemLinks.Add(btnButceler);
+            grupKayitlar.Name = "grupKayitlar";
+            grupKayitlar.Text = "Kayıtlar";
             // 
             // grupRaporlar
             // 
-            this.grupRaporlar.ItemLinks.Add(this.btnOzet);
-            this.grupRaporlar.ItemLinks.Add(this.btnAnaliz);
-            this.grupRaporlar.ItemLinks.Add(this.btnPdf);
-            this.grupRaporlar.Name = "grupRaporlar";
-            this.grupRaporlar.Text = "Raporlar";
+            grupRaporlar.ItemLinks.Add(btnOzet);
+            grupRaporlar.ItemLinks.Add(btnAnaliz);
+            grupRaporlar.ItemLinks.Add(btnPdf);
+            grupRaporlar.Name = "grupRaporlar";
+            grupRaporlar.Text = "Raporlar";
             // 
             // grupEkran
             // 
-            this.grupEkran.ItemLinks.Add(this.btnYenile);
-            this.grupEkran.ItemLinks.Add(this.btnAyarlar);
-            this.grupEkran.Name = "grupEkran";
-            this.grupEkran.Text = "Program";
+            grupEkran.ItemLinks.Add(btnYenile);
+            grupEkran.ItemLinks.Add(btnAyarlar);
+            grupEkran.Name = "grupEkran";
+            grupEkran.Text = "Program";
             // 
             // lblAy
             // 
-            this.lblAy.Appearance.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold);
-            this.lblAy.Appearance.Options.UseFont = true;
-            this.lblAy.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            this.lblAy.Dock = System.Windows.Forms.DockStyle.Top;
-            this.lblAy.Location = new System.Drawing.Point(0, 158);
-            this.lblAy.Name = "lblAy";
-            this.lblAy.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
-            this.lblAy.Size = new System.Drawing.Size(1000, 50);
-            this.lblAy.TabIndex = 1;
+            lblAy.Appearance.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
+            lblAy.Appearance.Options.UseFont = true;
+            lblAy.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblAy.Dock = DockStyle.Top;
+            lblAy.Location = new Point(0, 158);
+            lblAy.Name = "lblAy";
+            lblAy.Padding = new Padding(12, 0, 0, 0);
+            lblAy.Size = new Size(1000, 50);
+            lblAy.TabIndex = 1;
             // 
             // tabloKartlar
             // 
-            this.tabloKartlar.ColumnCount = 4;
-            this.tabloKartlar.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
-            this.tabloKartlar.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
-            this.tabloKartlar.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
-            this.tabloKartlar.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
-            this.tabloKartlar.Controls.Add(this.grpGelir, 0, 0);
-            this.tabloKartlar.Controls.Add(this.grpGider, 1, 0);
-            this.tabloKartlar.Controls.Add(this.grpNet, 2, 0);
-            this.tabloKartlar.Controls.Add(this.grpBakiye, 3, 0);
-            this.tabloKartlar.Dock = System.Windows.Forms.DockStyle.Top;
-            this.tabloKartlar.Location = new System.Drawing.Point(0, 208);
-            this.tabloKartlar.Name = "tabloKartlar";
-            this.tabloKartlar.Padding = new System.Windows.Forms.Padding(8, 0, 8, 4);
-            this.tabloKartlar.RowCount = 1;
-            this.tabloKartlar.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tabloKartlar.Size = new System.Drawing.Size(1000, 110);
-            this.tabloKartlar.TabIndex = 2;
+            tabloKartlar.ColumnCount = 4;
+            tabloKartlar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
+            tabloKartlar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
+            tabloKartlar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
+            tabloKartlar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
+            tabloKartlar.Controls.Add(grpGelir, 0, 0);
+            tabloKartlar.Controls.Add(grpGider, 1, 0);
+            tabloKartlar.Controls.Add(grpNet, 2, 0);
+            tabloKartlar.Controls.Add(grpBakiye, 3, 0);
+            tabloKartlar.Dock = DockStyle.Top;
+            tabloKartlar.Location = new Point(0, 208);
+            tabloKartlar.Name = "tabloKartlar";
+            tabloKartlar.Padding = new Padding(8, 0, 8, 4);
+            tabloKartlar.RowCount = 1;
+            tabloKartlar.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            tabloKartlar.Size = new Size(1000, 110);
+            tabloKartlar.TabIndex = 2;
             // 
             // grpGelir
             // 
-            this.grpGelir.Controls.Add(this.lblGelir);
-            this.grpGelir.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.grpGelir.Name = "grpGelir";
-            this.grpGelir.TabIndex = 0;
-            this.grpGelir.Text = "Gelir";
+            grpGelir.Controls.Add(lblGelir);
+            grpGelir.Dock = DockStyle.Fill;
+            grpGelir.Location = new Point(11, 3);
+            grpGelir.Name = "grpGelir";
+            grpGelir.Size = new Size(240, 100);
+            grpGelir.TabIndex = 0;
+            grpGelir.Text = "Gelir";
             // 
             // lblGelir
             // 
-            this.lblGelir.Appearance.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
-            this.lblGelir.Appearance.Options.UseFont = true;
-            this.lblGelir.Appearance.ForeColor = System.Drawing.Color.ForestGreen;
-            this.lblGelir.Appearance.Options.UseForeColor = true;
-            this.lblGelir.Appearance.Options.UseTextOptions = true;
-            this.lblGelir.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
-            this.lblGelir.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            this.lblGelir.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblGelir.Name = "lblGelir";
-            this.lblGelir.TabIndex = 0;
-            this.lblGelir.Text = "0,00 TL";
+            lblGelir.Appearance.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            lblGelir.Appearance.ForeColor = Color.ForestGreen;
+            lblGelir.Appearance.Options.UseFont = true;
+            lblGelir.Appearance.Options.UseForeColor = true;
+            lblGelir.Appearance.Options.UseTextOptions = true;
+            lblGelir.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            lblGelir.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblGelir.Dock = DockStyle.Fill;
+            lblGelir.Location = new Point(2, 23);
+            lblGelir.Name = "lblGelir";
+            lblGelir.Size = new Size(236, 75);
+            lblGelir.TabIndex = 0;
+            lblGelir.Text = "0,00 TL";
             // 
             // grpGider
             // 
-            this.grpGider.Controls.Add(this.lblGider);
-            this.grpGider.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.grpGider.Name = "grpGider";
-            this.grpGider.TabIndex = 1;
-            this.grpGider.Text = "Gider";
+            grpGider.Controls.Add(lblGider);
+            grpGider.Dock = DockStyle.Fill;
+            grpGider.Location = new Point(257, 3);
+            grpGider.Name = "grpGider";
+            grpGider.Size = new Size(240, 100);
+            grpGider.TabIndex = 1;
+            grpGider.Text = "Gider";
             // 
             // lblGider
             // 
-            this.lblGider.Appearance.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
-            this.lblGider.Appearance.Options.UseFont = true;
-            this.lblGider.Appearance.ForeColor = System.Drawing.Color.Firebrick;
-            this.lblGider.Appearance.Options.UseForeColor = true;
-            this.lblGider.Appearance.Options.UseTextOptions = true;
-            this.lblGider.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
-            this.lblGider.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            this.lblGider.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblGider.Name = "lblGider";
-            this.lblGider.TabIndex = 0;
-            this.lblGider.Text = "0,00 TL";
+            lblGider.Appearance.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            lblGider.Appearance.ForeColor = Color.Firebrick;
+            lblGider.Appearance.Options.UseFont = true;
+            lblGider.Appearance.Options.UseForeColor = true;
+            lblGider.Appearance.Options.UseTextOptions = true;
+            lblGider.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            lblGider.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblGider.Dock = DockStyle.Fill;
+            lblGider.Location = new Point(2, 23);
+            lblGider.Name = "lblGider";
+            lblGider.Size = new Size(236, 75);
+            lblGider.TabIndex = 0;
+            lblGider.Text = "0,00 TL";
             // 
             // grpNet
             // 
-            this.grpNet.Controls.Add(this.lblNet);
-            this.grpNet.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.grpNet.Name = "grpNet";
-            this.grpNet.TabIndex = 2;
-            this.grpNet.Text = "Kalan (gelir - gider)";
+            grpNet.Controls.Add(lblNet);
+            grpNet.Dock = DockStyle.Fill;
+            grpNet.Location = new Point(503, 3);
+            grpNet.Name = "grpNet";
+            grpNet.Size = new Size(240, 100);
+            grpNet.TabIndex = 2;
+            grpNet.Text = "Kalan (gelir - gider)";
             // 
             // lblNet
             // 
-            this.lblNet.Appearance.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
-            this.lblNet.Appearance.Options.UseFont = true;
-            this.lblNet.Appearance.Options.UseTextOptions = true;
-            this.lblNet.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
-            this.lblNet.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            this.lblNet.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblNet.Name = "lblNet";
-            this.lblNet.TabIndex = 0;
-            this.lblNet.Text = "0,00 TL";
+            lblNet.Appearance.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            lblNet.Appearance.Options.UseFont = true;
+            lblNet.Appearance.Options.UseTextOptions = true;
+            lblNet.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            lblNet.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblNet.Dock = DockStyle.Fill;
+            lblNet.Location = new Point(2, 23);
+            lblNet.Name = "lblNet";
+            lblNet.Size = new Size(236, 75);
+            lblNet.TabIndex = 0;
+            lblNet.Text = "0,00 TL";
             // 
             // grpBakiye
             // 
-            this.grpBakiye.Controls.Add(this.lblBakiye);
-            this.grpBakiye.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.grpBakiye.Name = "grpBakiye";
-            this.grpBakiye.TabIndex = 3;
-            this.grpBakiye.Text = "Toplam bakiye (tüm hesaplar)";
+            grpBakiye.Controls.Add(lblBakiye);
+            grpBakiye.Dock = DockStyle.Fill;
+            grpBakiye.Location = new Point(749, 3);
+            grpBakiye.Name = "grpBakiye";
+            grpBakiye.Size = new Size(240, 100);
+            grpBakiye.TabIndex = 3;
+            grpBakiye.Text = "Toplam bakiye (tüm hesaplar)";
             // 
             // lblBakiye
             // 
-            this.lblBakiye.Appearance.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
-            this.lblBakiye.Appearance.Options.UseFont = true;
-            this.lblBakiye.Appearance.Options.UseTextOptions = true;
-            this.lblBakiye.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
-            this.lblBakiye.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            this.lblBakiye.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblBakiye.Name = "lblBakiye";
-            this.lblBakiye.TabIndex = 0;
-            this.lblBakiye.Text = "0,00 TL";
+            lblBakiye.Appearance.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            lblBakiye.Appearance.Options.UseFont = true;
+            lblBakiye.Appearance.Options.UseTextOptions = true;
+            lblBakiye.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            lblBakiye.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblBakiye.Dock = DockStyle.Fill;
+            lblBakiye.Location = new Point(2, 23);
+            lblBakiye.Name = "lblBakiye";
+            lblBakiye.Size = new Size(236, 75);
+            lblBakiye.TabIndex = 0;
+            lblBakiye.Text = "0,00 TL";
             // 
             // tabloListeler
             // 
-            this.tabloListeler.ColumnCount = 2;
-            this.tabloListeler.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tabloListeler.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tabloListeler.Controls.Add(this.grpUyarilar, 0, 0);
-            this.tabloListeler.Controls.Add(this.grpSonIslemler, 1, 0);
-            this.tabloListeler.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tabloListeler.Location = new System.Drawing.Point(0, 318);
-            this.tabloListeler.Name = "tabloListeler";
-            this.tabloListeler.Padding = new System.Windows.Forms.Padding(8, 0, 8, 4);
-            this.tabloListeler.RowCount = 1;
-            this.tabloListeler.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tabloListeler.Size = new System.Drawing.Size(1000, 282);
-            this.tabloListeler.TabIndex = 3;
+            tabloListeler.ColumnCount = 2;
+            tabloListeler.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            tabloListeler.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            tabloListeler.Controls.Add(grpUyarilar, 0, 0);
+            tabloListeler.Controls.Add(grpSonIslemler, 1, 0);
+            tabloListeler.Dock = DockStyle.Fill;
+            tabloListeler.Location = new Point(0, 318);
+            tabloListeler.Name = "tabloListeler";
+            tabloListeler.Padding = new Padding(8, 0, 8, 4);
+            tabloListeler.RowCount = 1;
+            tabloListeler.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            tabloListeler.Size = new Size(1000, 282);
+            tabloListeler.TabIndex = 3;
             // 
             // grpUyarilar
             // 
-            this.grpUyarilar.Controls.Add(this.lstUyarilar);
-            this.grpUyarilar.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.grpUyarilar.Name = "grpUyarilar";
-            this.grpUyarilar.TabIndex = 0;
-            this.grpUyarilar.Text = "Bütçe uyarıları";
+            grpUyarilar.Controls.Add(lstUyarilar);
+            grpUyarilar.Dock = DockStyle.Fill;
+            grpUyarilar.Location = new Point(11, 3);
+            grpUyarilar.Name = "grpUyarilar";
+            grpUyarilar.Size = new Size(486, 272);
+            grpUyarilar.TabIndex = 0;
+            grpUyarilar.Text = "Bütçe uyarıları";
             // 
             // lstUyarilar
             // 
-            this.lstUyarilar.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lstUyarilar.Name = "lstUyarilar";
-            this.lstUyarilar.SelectionMode = System.Windows.Forms.SelectionMode.None;
-            this.lstUyarilar.TabIndex = 0;
+            lstUyarilar.Dock = DockStyle.Fill;
+            lstUyarilar.Location = new Point(2, 23);
+            lstUyarilar.Name = "lstUyarilar";
+            lstUyarilar.SelectionMode = SelectionMode.None;
+            lstUyarilar.Size = new Size(482, 247);
+            lstUyarilar.TabIndex = 0;
             // 
             // grpSonIslemler
             // 
-            this.grpSonIslemler.Controls.Add(this.lstSonIslemler);
-            this.grpSonIslemler.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.grpSonIslemler.Name = "grpSonIslemler";
-            this.grpSonIslemler.TabIndex = 1;
-            this.grpSonIslemler.Text = "Son işlemler";
+            grpSonIslemler.Controls.Add(lstSonIslemler);
+            grpSonIslemler.Dock = DockStyle.Fill;
+            grpSonIslemler.Location = new Point(503, 3);
+            grpSonIslemler.Name = "grpSonIslemler";
+            grpSonIslemler.Size = new Size(486, 272);
+            grpSonIslemler.TabIndex = 1;
+            grpSonIslemler.Text = "Son işlemler";
             // 
             // lstSonIslemler
             // 
-            this.lstSonIslemler.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lstSonIslemler.Name = "lstSonIslemler";
-            this.lstSonIslemler.SelectionMode = System.Windows.Forms.SelectionMode.None;
-            this.lstSonIslemler.TabIndex = 0;
+            lstSonIslemler.Dock = DockStyle.Fill;
+            lstSonIslemler.Location = new Point(2, 23);
+            lstSonIslemler.Name = "lstSonIslemler";
+            lstSonIslemler.SelectionMode = SelectionMode.None;
+            lstSonIslemler.Size = new Size(482, 247);
+            lstSonIslemler.TabIndex = 0;
             // 
             // AnaForm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1000, 600);
-            this.Controls.Add(this.tabloListeler);
-            this.Controls.Add(this.tabloKartlar);
-            this.Controls.Add(this.lblAy);
-            this.Controls.Add(this.ribbon);
-            this.MinimumSize = new System.Drawing.Size(900, 550);
-            this.Name = "AnaForm";
-            this.Ribbon = this.ribbon;
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Bütçe Takip";
-            this.Load += new System.EventHandler(this.AnaForm_Load);
-            ((System.ComponentModel.ISupportInitialize)(this.ribbon)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.grpGelir)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.grpGider)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.grpNet)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.grpBakiye)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.grpUyarilar)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.grpSonIslemler)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.lstUyarilar)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.lstSonIslemler)).EndInit();
-            this.tabloKartlar.ResumeLayout(false);
-            this.grpGelir.ResumeLayout(false);
-            this.grpGider.ResumeLayout(false);
-            this.grpNet.ResumeLayout(false);
-            this.grpBakiye.ResumeLayout(false);
-            this.grpUyarilar.ResumeLayout(false);
-            this.grpSonIslemler.ResumeLayout(false);
-            this.tabloListeler.ResumeLayout(false);
-            this.ResumeLayout(false);
-            this.PerformLayout();
+            AutoScaleDimensions = new SizeF(6F, 13F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(1000, 600);
+            Controls.Add(tabloListeler);
+            Controls.Add(tabloKartlar);
+            Controls.Add(lblAy);
+            Controls.Add(ribbon);
+            MinimumSize = new Size(900, 550);
+            Name = "AnaForm";
+            Ribbon = ribbon;
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Bütçe Takip";
+            Load += AnaForm_Load;
+            ((System.ComponentModel.ISupportInitialize)ribbon).EndInit();
+            tabloKartlar.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)grpGelir).EndInit();
+            grpGelir.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)grpGider).EndInit();
+            grpGider.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)grpNet).EndInit();
+            grpNet.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)grpBakiye).EndInit();
+            grpBakiye.ResumeLayout(false);
+            tabloListeler.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)grpUyarilar).EndInit();
+            grpUyarilar.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)lstUyarilar).EndInit();
+            ((System.ComponentModel.ISupportInitialize)grpSonIslemler).EndInit();
+            grpSonIslemler.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)lstSonIslemler).EndInit();
+            ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
