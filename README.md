@@ -4,7 +4,7 @@ Yapay zeka destekli kişisel bütçe takip uygulaması. Gelir ve giderler kayded
 
 Fırat Üniversitesi YMH219 Nesne Tabanlı Programlama dersi dönem projesidir.
 
-![Ana ekran](docs/ana-ekran.png)
+![Programın tanıtımı](docs/tanitim.gif)
 
 Görüntülerdeki veriler örnektir.
 
@@ -17,6 +17,13 @@ Görüntülerdeki veriler örnektir.
 - İşlem açıklamasına göre otomatik kategori önerisi
 - Aylık harcama analizi
 - Aylık raporu PDF olarak kaydetme
+- Koyu ve açık tema
+
+## Görünüm
+
+Program koyu temayla açılır. Ana ekrandaki **Koyu / Açık** düğmesi temayı değiştirir. Arayüzde DevExpress'in WXI teması kullanılır; gelirler yeşil, giderler kırmızı yazılır, bütçelerin ne kadarının dolduğu tabloda çubukla gösterilir.
+
+![Ana ekran](docs/ana-ekran.png)
 
 ![Özet ekranı](docs/ozet.png)
 
